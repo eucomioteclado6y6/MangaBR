@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MangaBR — Leia seus mangás</title>
+<title>MangaBR — Biblioteca de Mangás</title>
 
 <style>
 * {
@@ -24,16 +25,55 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* ANIMAÇÕES */
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: aparecer 0.7s ease-out;
+}
+
+header {
+    animation: entrada 0.6s ease-out;
+}
+
+main {
+    animation: entrada 0.9s ease-out;
+}
+
 /* CABEÇALHO */
 
 header {
     height: 75px;
     background: #111111;
     border-bottom: 1px solid #292929;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 7%;
+
     position: sticky;
     top: 0;
     z-index: 10;
@@ -43,6 +83,16 @@ header {
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 1px;
+
+    color: white;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logo:hover {
+    opacity: 0.7;
 }
 
 .logo span {
@@ -76,9 +126,11 @@ nav a:hover {
 .search-box {
     width: 100%;
     padding: 15px 18px;
+
     background: #171717;
     border: 1px solid #333333;
     border-radius: 9px;
+
     color: white;
     outline: none;
     font-size: 15px;
@@ -99,21 +151,27 @@ main {
 .section-title {
     font-size: 21px;
     margin-bottom: 22px;
+
     border-left: 4px solid #888888;
     padding-left: 12px;
 }
 
-/* DESTAQUE */
+/* MANGÁ EM DESTAQUE */
 
 .feature {
     background: linear-gradient(110deg, #202020, #111111);
     border: 1px solid #333333;
     border-radius: 15px;
+
     padding: 25px;
+
     display: flex;
     gap: 30px;
     align-items: center;
+
     margin-bottom: 45px;
+
+    animation: entrada 1s ease-out;
 }
 
 .cover-area {
@@ -123,10 +181,13 @@ main {
 .cover {
     width: 230px;
     height: 315px;
+
     object-fit: cover;
+
     border-radius: 9px;
     background: #252525;
     border: 1px solid #444444;
+
     display: block;
 }
 
@@ -136,11 +197,15 @@ main {
 
 .tag {
     display: inline-block;
+
     background: #303030;
     color: #dddddd;
+
     border: 1px solid #454545;
+
     padding: 6px 11px;
     border-radius: 5px;
+
     font-size: 11px;
     margin-bottom: 15px;
 }
@@ -178,14 +243,19 @@ main {
 
 .button {
     display: inline-block;
+
     padding: 13px 22px;
     margin-top: 20px;
+
     background: #eeeeee;
     color: #111111;
+
     text-decoration: none;
     border-radius: 6px;
+
     font-weight: bold;
     font-size: 13px;
+
     transition: 0.2s;
 }
 
@@ -204,10 +274,13 @@ main {
     background: #171717;
     border: 1px solid #303030;
     border-radius: 9px;
+
     padding: 19px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     transition: 0.2s;
 }
 
@@ -238,6 +311,7 @@ main {
 .reader-section {
     margin-top: 55px;
     padding: 25px;
+
     background: #141414;
     border: 1px solid #303030;
     border-radius: 12px;
@@ -258,8 +332,10 @@ main {
 footer {
     background: #111111;
     border-top: 1px solid #292929;
+
     text-align: center;
     padding: 30px 15px;
+
     color: #777777;
     font-size: 12px;
 }
@@ -271,6 +347,7 @@ footer strong {
 /* CELULAR */
 
 @media (max-width: 700px) {
+
     header {
         padding: 0 5%;
     }
@@ -312,6 +389,7 @@ footer strong {
 }
 
 @media (max-width: 380px) {
+
     nav {
         gap: 8px;
     }
@@ -324,62 +402,98 @@ footer strong {
         font-size: 22px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
+
 <header>
-    <div class="logo">MANGA<span>BR</span></div>
+
+    <a href="mangas.html" class="logo">
+        MANGA<span>BR</span>
+    </a>
 
     <nav>
         <a href="#inicio">Início</a>
-        <a href="#capitulos">Mangás</a>
+        <a href="#capitulos">Capítulos</a>
         <a href="#sobre">Sobre</a>
     </nav>
+
 </header>
 
+
+<!-- PESQUISA -->
+
 <div class="search-area">
+
     <input
         type="text"
         id="search"
         class="search-box"
         placeholder="Pesquisar mangás..."
-        oninput="pesquisarMangá()"
+        oninput="pesquisarManga()"
     >
+
 </div>
+
+
+<!-- CONTEÚDO PRINCIPAL -->
 
 <main id="inicio">
 
-    <h2 class="section-title">Mangá em destaque</h2>
+    <h2 class="section-title">
+        Mangá em destaque
+    </h2>
+
+
+    <!-- PRIMEIRO MANGÁ -->
 
     <section class="feature manga-card">
 
         <div class="cover-area">
+
             <img
                 src="/public/capa.jpg"
                 alt="Capa do mangá"
                 class="cover"
             >
+
         </div>
+
 
         <div class="info">
 
-            <span class="tag">MANGÁ</span>
+            <span class="tag">
+                MANGÁ
+            </span>
 
             <h2>
                 Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
             </h2>
 
             <p>
-                Bem-vindo ao MangaBR. Aqui você encontra seus capítulos
-                organizados em um leitor confortável e adaptado para celular.
+                Bem-vindo ao MangaBR. Aqui você encontra seus
+                mangás organizados em um leitor confortável,
+                com páginas em ordem vertical.
             </p>
 
             <div class="details">
-                <span><strong>Formato:</strong> Mangá</span>
-                <span><strong>Idioma:</strong> Português</span>
-                <span><strong>Classificação:</strong> A confirmar</span>
+
+                <span>
+                    <strong>Formato:</strong> Mangá
+                </span>
+
+                <span>
+                    <strong>Idioma:</strong> Português
+                </span>
+
+                <span>
+                    <strong>Classificação:</strong> A confirmar
+                </span>
+
             </div>
 
             <a href="#capitulos" class="button">
@@ -390,59 +504,103 @@ footer strong {
 
     </section>
 
+
+    <!-- LISTA DE CAPÍTULOS -->
+
     <section id="capitulos">
 
-        <h2 class="section-title">Capítulos disponíveis</h2>
+        <h2 class="section-title">
+            Capítulos disponíveis
+        </h2>
 
         <div class="chapter-list">
 
             <div class="chapter">
+
                 <div>
-                    <h3>Capítulo 1</h3>
-                    <p>Primeiro capítulo</p>
+
+                    <h3>
+                        Capítulo 1
+                    </h3>
+
+                    <p>
+                        Primeiro capítulo
+                    </p>
+
                 </div>
 
-                <a href="#leitor">LER →</a>
+                <a href="#leitor">
+                    LER →
+                </a>
+
             </div>
 
         </div>
 
     </section>
 
+
+    <!-- ÁREA DO LEITOR -->
+
     <section class="reader-section" id="leitor">
 
-        <h2>Leitor MangaBR</h2>
+        <h2>
+            Leitor MangaBR
+        </h2>
 
         <p>
             O capítulo será exibido aqui em leitura vertical,
-            de cima para baixo, com as páginas na ordem correta.
+            de cima para baixo, com todas as páginas na ordem correta.
         </p>
 
     </section>
 
 </main>
 
+
+<!-- RODAPÉ -->
+
 <footer id="sobre">
-    <strong>MangaBR</strong>
-    <p>Seu espaço pessoal para leitura de mangás.</p>
-    <p style="margin-top:10px;">© 2026 MangaBR</p>
+
+    <strong>
+        MangaBR
+    </strong>
+
+    <p>
+        Seu espaço pessoal para leitura de mangás.
+    </p>
+
+    <p style="margin-top:10px;">
+        © 2026 MangaBR
+    </p>
+
 </footer>
 
+
+<!-- PESQUISA -->
+
 <script>
-function pesquisarMangá() {
+
+function pesquisarManga() {
+
     const pesquisa = document
         .getElementById("search")
-        .value.toLowerCase();
+        .value
+        .toLowerCase();
 
     const mangas = document.querySelectorAll(".manga-card");
 
     mangas.forEach(manga => {
+
         const texto = manga.innerText.toLowerCase();
 
         manga.style.display =
             texto.includes(pesquisa) ? "flex" : "none";
+
     });
+
 }
+
 </script>
 
 </body>
