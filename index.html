@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d18">
+  <title>MangaBR — Sua biblioteca de mangás</title>
+  <meta name="description" content="MangaBR — uma biblioteca de mangás organizada em português.">
+  <style>
+    :root {
+      --bg: #100d18;
+      --panel: #191423;
+      --panel-2: #211a2e;
+      --line: #30263e;
+      --text: #f7f2ff;
+      --muted: #aaa0b8;
+      --accent: #a879ff;
+      --accent-2: #d1b7ff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% -10%, #38204e 0, transparent 38%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(16,13,24,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; letter-spacing: -.8px; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px;
+      color: #160d22; background: linear-gradient(135deg, #d8c0ff, #9561f5); font-weight: 1000;
+    }
+    .brand span:last-child { color: var(--accent-2); }
+    nav { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    .nav-cta { padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+    .hero { padding: 70px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 35px; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 800; }
+    h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.02; letter-spacing: -2.8px; margin: 15px 0; max-width: 650px; }
+    h1 em { color: var(--accent-2); font-style: normal; }
+    .hero p { color: var(--muted); line-height: 1.7; max-width: 570px; margin: 0 0 25px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 12px; font-weight: 750; font-size: 14px; }
+    .btn-primary { background: linear-gradient(135deg, #c5a4ff, #9662f2); color: #1a1027; }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); }
+    .hero-art {
+      min-height: 260px; border: 1px solid #49365e; border-radius: 28px; overflow: hidden;
+      background: radial-gradient(circle at 70% 30%, rgba(187,139,255,.38), transparent 30%),
+                  linear-gradient(145deg, #2b1b3d, #171120 65%);
+      display: flex; align-items: end; justify-content: center; position: relative; padding: 26px;
+    }
+    .hero-art:before, .hero-art:after { content:""; position:absolute; border:1px solid rgba(219,194,255,.18); transform: rotate(28deg); }
+    .hero-art:before { width: 190px; height: 290px; right: 35px; top: -60px; border-radius: 100px; }
+    .hero-art:after { width: 130px; height: 220px; right: 105px; top: -35px; border-radius: 100px; }
+    .art-text { position: relative; z-index: 1; width: 100%; }
+    .art-text strong { display:block; font-size: 26px; letter-spacing: -1px; }
+    .art-text small { color: #c5b5d8; }
+    .spark { position:absolute; color:#e4d2ff; font-size:24px; }
+    .spark.one { top:35px; left:35px; } .spark.two { top:75px; right:42px; font-size:15px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin: 28px 0 20px; }
+    h2 { margin:0; font-size:26px; letter-spacing:-.8px; }
+    .section-head p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .library { padding: 12px 0 75px; }
+    .tools { display:flex; gap:12px; flex-wrap:wrap; margin:22px 0 24px; }
+    .search { flex:1 1 260px; position:relative; }
+    .search input {
+      width:100%; background:var(--panel); color:var(--text); border:1px solid var(--line);
+      border-radius:12px; padding:14px 16px 14px 43px; outline:none; font-size:14px;
+    }
+    .search input:focus { border-color:var(--accent); }
+    .search:before { content:"⌕"; position:absolute; left:16px; top:7px; font-size:25px; color:var(--muted); }
+    select {
+      background:var(--panel); color:var(--text); border:1px solid var(--line);
+      border-radius:12px; padding:0 14px; min-width:155px; outline:none;
+    }
+    .empty {
+      border:1px dashed #514063; border-radius:var(--radius); background:rgba(25,20,35,.72);
+      min-height:255px; display:grid; place-items:center; text-align:center; padding:35px 20px;
+    }
+    .empty-icon { width:58px; height:58px; display:grid; place-items:center; border-radius:18px; margin:0 auto 15px;
+      background:#2a2038; color:var(--accent-2); font-size:27px; }
+    .empty h3 { margin:0 0 8px; font-size:19px; }
+    .empty p { color:var(--muted); max-width:420px; line-height:1.6; margin:0; font-size:14px; }
+    .tag { display:inline-block; margin-top:17px; color:#d9c7f4; background:#2b203a; border:1px solid #46345c; padding:7px 11px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.5px; }
+    footer { border-top:1px solid rgba(255,255,255,.07); color:var(--muted); padding:25px 0; font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media (max-width: 760px) {
+      .hero { padding:48px 0 25px; }
+      .hero-grid { grid-template-columns:1fr; }
+      .hero-art { min-height:170px; }
+      nav { gap:13px; } nav a:not(.nav-cta) { display:none; }
+      h1 { letter-spacing:-1.7px; }
+      .section-head { align-items:start; flex-direction:column; }
+      select { min-height:46px; flex:1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>Manga<span>BR</span></span></a>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a class="nav-cta" href="#biblioteca">Explorar mangás</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Seu próximo capítulo começa aqui</div>
+          <h1>Um universo de histórias, <em>em um só lugar.</em></h1>
+          <p>Bem-vindo ao MangaBR: uma biblioteca para organizar e descobrir mangás. Estamos preparando o catálogo — novidades em breve!</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#biblioteca">Ver biblioteca ↓</a>
+            <a class="btn btn-secondary" href="#sobre">Sobre o projeto</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Arte abstrata decorativa">
+          <span class="spark one">✦</span><span class="spark two">✧</span>
+          <div class="art-text"><strong>Leia. Descubra.<br>Continue.</strong><small>MANGABR · BIBLIOTECA</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library wrap" id="biblioteca">
+      <div class="section-head">
+        <div><div class="eyebrow">Catálogo</div><h2>Biblioteca de mangás</h2><p>Os títulos serão adicionados aqui aos poucos.</p></div>
+        <span class="tag">CATÁLOGO EM CONSTRUÇÃO</span>
+      </div>
+      <div class="tools">
+        <div class="search"><input id="search" type="search" placeholder="Buscar um mangá..." aria-label="Buscar um mangá"></div>
+        <select id="genre" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option><option>Ação</option><option>Aventura</option><option>Fantasia</option><option>Romance</option></select>
+        <select id="status" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Em andamento</option><option>Concluído</option><option>Em pausa</option></select>
+      </div>
+      <div class="empty" id="empty">
+        <div>
+          <div class="empty-icon">▤</div>
+          <h3>O catálogo está vazio por enquanto</h3>
+          <p>Quando você adicionar os primeiros mangás, eles vão aparecer nesta área. A busca e os filtros já estão preparados para o catálogo.</p>
+          <span class="tag">EM BREVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="sobre" style="padding:0 0 65px">
+      <div class="section-head"><div><div class="eyebrow">Sobre</div><h2>O projeto MangaBR</h2><p>Um espaço simples, organizado e fácil de navegar.</p></div></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 MangaBR</span><span>Feito para organizar boas histórias.</span></div></footer>
+  <script>
+    // Quando formos adicionar os mangás, os dados do catálogo entrarão aqui.
+    // Exemplo de estrutura:
+    // const mangas = [{ title: "Título", genre: "Ação", status: "Em andamento", cover: "imagens/capa.jpg" }];
+    const search = document.getElementById('search');
+    const genre = document.getElementById('genre');
+    const status = document.getElementById('status');
+    [search, genre, status].forEach(control => control.addEventListener('input', () => {
+      // A filtragem será ligada aos títulos quando o catálogo for preenchido.
+    }));
+  </script>
+</body>
+</html>
