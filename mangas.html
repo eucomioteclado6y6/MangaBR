@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MangaBR — Biblioteca</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #eee;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    background: #111;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #888;
+}
+
+.voltar {
+    color: #aaa;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 7%;
+    animation: entrada .8s ease-out;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: #888;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.manga {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #171717;
+    border: 1px solid #303030;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: .2s;
+}
+
+.manga:hover {
+    background: #222;
+    border-color: #555;
+}
+
+.manga img {
+    width: 105px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.informacoes {
+    flex: 1;
+}
+
+.informacoes h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.informacoes p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.estado {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    background: #292929;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: #ddd;
+    font-size: 11px;
+}
+
+.ler {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    border-top: 1px solid #292929;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    .manga {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .manga img {
+        width: 90px;
+        height: 125px;
+    }
+
+    .ler {
+        margin-left: 112px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        MANGA<span>BR</span>
+    </a>
+
+    <a href="index.html" class="voltar">
+        ← Voltar ao início
+    </a>
+</header>
+
+<main>
+
+    <h1>Biblioteca de mangás</h1>
+
+    <p class="subtitulo">
+        Todos os mangás publicados no MangaBR.
+    </p>
+
+    <div class="manga">
+
+        <img src="/public/capa.jpg" alt="Capa do mangá">
+
+        <div class="informacoes">
+
+            <h2>
+                Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
+            </h2>
+
+            <p>Adicionado em: A definir</p>
+            <p>Capítulos disponíveis: 1</p>
+
+            <span class="estado">
+                Em andamento
+            </span>
+
+        </div>
+
+        <a href="index.html#capitulos" class="ler">
+            VER MANGÁ →
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    MangaBR © 2026
+</footer>
+
+</body>
+</html>
