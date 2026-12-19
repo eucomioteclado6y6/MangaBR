@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organizador | MangaBR</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #101010;
+    color: #eee;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 6%;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #888;
+}
+
+header a:last-child {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1150px;
+    padding: 35px 20px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.toolbar {
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.counter {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.counter strong {
+    color: white;
+    font-size: 20px;
+}
+
+button {
+    border: 1px solid #444;
+    background: #252525;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+button:hover {
+    background: #383838;
+}
+
+.primary {
+    background: #eee;
+    color: #111;
+    border-color: #eee;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #ccc;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 15px;
+}
+
+.page {
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.preview {
+    width: 100%;
+    height: 205px;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.page-info {
+    padding: 10px;
+}
+
+.page-number {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.filename {
+    color: #777;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    min-height: 25px;
+    margin-bottom: 8px;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.page-actions button {
+    padding: 8px;
+    flex: 1;
+}
+
+.page-actions .remove {
+    color: #e18a8a;
+}
+
+.file-input {
+    display: none;
+}
+
+.generate-area {
+    margin-top: 35px;
+    padding: 20px;
+    border: 1px solid #333;
+    background: #191919;
+    border-radius: 12px;
+}
+
+.generate-area h2 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.generate-area p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 230px;
+    background: #0d0d0d;
+    color: #ddd;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 13px;
+    resize: vertical;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.notice {
+    color: #888;
+    font-size: 12px;
+    margin-top: 13px;
+    line-height: 1.6;
+}
+
+@media(max-width: 500px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .preview {
+        height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">MANGA<span>BR</span></a>
+    <a href="index.html">Voltar ao site</a>
+</header>
+
+<main>
+    <h1>Organizador de páginas</h1>
+    <p class="subtitle">
+        Coloque uma imagem em cada quadrado e organize seu capítulo na ordem correta.
+    </p>
+
+    <div class="toolbar">
+        <div class="counter">
+            <strong id="count">0</strong> páginas adicionadas
+        </div>
+
+        <button class="primary" onclick="addPage()">
+            + Novo quadrado
+        </button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="generate-area">
+        <h2>Gerar código do capítulo</h2>
+        <p>
+            Quando terminar de organizar suas imagens, gere o código HTML
+            para colocar no leitor do MangaBR.
+        </p>
+
+        <button class="primary" onclick="generateCode()">
+            Gerar HTML
+        </button>
+
+        <div id="result" class="hidden">
+            <textarea id="htmlCode" readonly></textarea>
+            <button class="primary" onclick="copyCode()">
+                Copiar código
+            </button>
+        </div>
+
+        <p class="notice">
+            As imagens precisam estar na pasta
+            public/capitulos/capitulo-1/ com seus nomes originais.
+        </p>
+    </section>
+</main>
+
+<script>
+const grid = document.getElementById("grid");
+let pages = [];
+let nextId = 1;
+
+function addPage() {
+    const page = {
+        id: nextId++,
+        file: null,
+        previewUrl: null
+    };
+
+    pages.push(page);
+    render();
+}
+
+function render() {
+    grid.innerHTML = "";
+
+    pages.forEach((page, index) => {
+        const card = document.createElement("div");
+        card.className = "page";
+
+        const preview = document.createElement("div");
+        preview.className = "preview";
+
+        if (page.previewUrl) {
+            const img = document.createElement("img");
+            img.src = page.previewUrl;
+            preview.appendChild(img);
+        } else {
+            preview.textContent = "Quadrado vazio";
+        }
+
+        const info = document.createElement("div");
+        info.className = "page-info";
+
+        const number = document.createElement("div");
+        number.className = "page-number";
+        number.textContent = "Página " + (index + 1);
+
+        const filename = document.createElement("div");
+        filename.className = "filename";
+        filename.textContent = page.file
+            ? page.file.name
+            : "Nenhuma foto selecionada";
+
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.className = "file-input";
+
+        input.addEventListener("change", event => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (page.previewUrl) {
+                URL.revokeObjectURL(page.previewUrl);
+            }
+
+            page.file = file;
+            page.previewUrl = URL.createObjectURL(file);
+            render();
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "page-actions";
+
+        const choose = document.createElement("button");
+        choose.textContent = page.file ? "Trocar foto" : "Adicionar foto";
+        choose.onclick = () => input.click();
+
+        const up = document.createElement("button");
+        up.textContent = "↑";
+        up.title = "Mover para cima";
+        up.disabled = index === 0;
+        up.onclick = () => movePage(index, -1);
+
+        const down = document.createElement("button");
+        down.textContent = "↓";
+        down.title = "Mover para baixo";
+        down.disabled = index === pages.length - 1;
+        down.onclick = () => movePage(index, 1);
+
+        const remove = document.createElement("button");
+        remove.textContent = "X";
+        remove.title = "Remover quadrado";
+        remove.className = "remove";
+        remove.onclick = () => deletePage(index);
+
+        actions.append(choose, up, down, remove);
+        info.append(number, filename, input, actions);
+        card.append(preview, info);
+        grid.appendChild(card);
+    });
+
+    const filled = pages.filter(page => page.file).length;
+    document.getElementById("count").textContent = filled;
+
+    document.getElementById("result").classList.add("hidden");
+}
+
+function movePage(index, direction) {
+    const target = index + direction;
+
+    if (target < 0 || target >= pages.length) return;
+
+    [pages[index], pages[target]] = [pages[target], pages[index]];
+    render();
+}
+
+function deletePage(index) {
+    const page = pages[index];
+
+    if (page.previewUrl) {
+        URL.revokeObjectURL(page.previewUrl);
+    }
+
+    pages.splice(index, 1);
+    render();
+}
+
+function generateCode() {
+    const filled = pages.filter(page => page.file);
+
+    if (filled.length === 0) {
+        alert("Adicione pelo menos uma foto primeiro!");
+        return;
+    }
+
+    const paths = filled.map(page => {
+        return "/public/capitulos/capitulo-1/" +
+            encodeURIComponent(page.file.name);
+    });
+
+    const code = `<div class="capitulo-leitor">\n` +
+        paths.map((path, index) =>
+            `  <img src="${path}" alt="Página ${index + 1}" loading="lazy">`
+        ).join("\n") +
+        `\n</div>\n\n` +
+        `<style>\n` +
+        `.capitulo-leitor { width: 100%; max-width: 900px; margin: auto; }\n` +
+        `.capitulo-leitor img { display: block; width: 100%; height: auto; }\n` +
+        `</style>`;
+
+    document.getElementById("htmlCode").value = code;
+    document.getElementById("result").classList.remove("hidden");
+}
+
+async function copyCode() {
+    const textarea = document.getElementById("htmlCode");
+
+    try {
+        await navigator.clipboard.writeText(textarea.value);
+        alert("Código copiado!");
+    } catch (error) {
+        textarea.select();
+        document.execCommand("copy");
+        alert("Código copiado!");
+    }
+}
+
+// Começar com quatro quadrados vazios.
+for (let i = 0; i < 4; i++) {
+    addPage();
+}
+</script>
+
+</body>
+</html>
