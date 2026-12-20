@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Organizador | MangaBR</title>
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -94,7 +96,7 @@ button:disabled {
 
 .abas {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin-bottom: 25px;
 }
@@ -132,6 +134,12 @@ button:disabled {
 .counter strong {
     color: white;
     font-size: 20px;
+}
+
+#statusSalvamento {
+    color: #72d88b;
+    font-size: 13px;
+    margin-bottom: 18px;
 }
 
 .grid {
@@ -250,7 +258,8 @@ textarea {
     line-height: 1.6;
 }
 
-@media(max-width: 500px) {
+@media(max-width: 600px) {
+
     .abas {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -262,13 +271,16 @@ textarea {
     .preview {
         height: 170px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <a href="index.html" class="logo">
         MANGA<span>BR</span>
     </a>
@@ -276,6 +288,7 @@ textarea {
     <a href="index.html" class="voltar">
         ← Voltar ao site
     </a>
+
 </header>
 
 <main>
@@ -286,6 +299,7 @@ textarea {
         Escolha o capítulo, coloque as fotos nos quadrados
         e organize a ordem de leitura.
         Use o botão de até 3 fotos para preencher páginas seguidas.
+        As alterações são salvas automaticamente.
     </p>
 
     <div class="abas">
@@ -295,7 +309,7 @@ textarea {
             Capítulo 2
         </button>
 
-        <button id="aba3" class="aba ativa"
+        <button id="aba3" class="aba"
             onclick="trocarCapitulo(3)">
             Capítulo 3
         </button>
@@ -310,7 +324,21 @@ textarea {
             Capítulo 5
         </button>
 
+        <button id="aba6" class="aba"
+            onclick="trocarCapitulo(6)">
+            Capítulo 6
+        </button>
+
+        <button id="aba7" class="aba"
+            onclick="trocarCapitulo(7)">
+            Capítulo 7
+        </button>
+
     </div>
+
+    <p id="statusSalvamento">
+        Carregando fotos salvas...
+    </p>
 
     <div class="toolbar">
 
@@ -330,7 +358,7 @@ textarea {
     <section class="generate-area">
 
         <h2 id="tituloGerador">
-            Gerar código do capítulo 3
+            Gerar código do capítulo 6
         </h2>
 
         <p>
@@ -356,9 +384,10 @@ textarea {
         <p class="notice" id="avisoPasta"></p>
 
         <p class="notice">
-            Selecionar fotos aqui não envia os arquivos
-            para o GitHub. Envie as imagens para a pasta
-            do capítulo antes de publicar o HTML.
+            As fotos são salvas automaticamente neste navegador.
+            Isso não envia os arquivos para o GitHub.
+            Envie as imagens para a pasta do capítulo
+            antes de publicar o HTML.
         </p>
 
     </section>
@@ -369,37 +398,65 @@ textarea {
 
 const grid = document.getElementById("grid");
 
-let capituloAtual = 3;
+const numeros = [2, 3, 4, 5, 6, 7];
+
+let capituloAtual = 6;
 
 const quantidades = {
     2: 33,
     3: 24,
     4: 23,
-    5: 28
+    5: 28,
+    6: 36,
+    7: 27
 };
 
 const capitulos = {
     2: [],
     3: [],
     4: [],
-    5: []
+    5: [],
+    6: [],
+    7: []
 };
+
+let banco = null;
+let filaSalvamento = Promise.resolve();
+let versaoSalvamento = 0;
+
+function status(texto, cor = "#72d88b") {
+
+    const elemento =
+        document.getElementById("statusSalvamento");
+
+    elemento.textContent = texto;
+    elemento.style.color = cor;
+
+}
+
+function quadradoVazio() {
+
+    return {
+        file: null,
+        previewUrl: null
+    };
+
+}
 
 function criarQuadrados(capitulo, quantidade) {
 
     for (let i = 0; i < quantidade; i++) {
 
-        capitulos[capitulo].push({
-            file: null,
-            previewUrl: null
-        });
+        capitulos[capitulo].push(quadradoVazio());
 
     }
 
 }
 
-Object.keys(quantidades).forEach(numero => {
-    criarQuadrados(Number(numero), quantidades[numero]);
+numeros.forEach(numero => {
+
+    criarQuadrados(numero, quantidades[numero]);
+
 });
 
 function pastaCapitulo(numero) {
@@ -409,11 +466,253 @@ function pastaCapitulo(numero) {
 
 }
 
+/* ======================================
+   BANCO DE DADOS - SALVAMENTO AUTOMÁTICO
+====================================== */
+
+function abrirBanco() {
+
+    return new Promise((resolve, reject) => {
+
+        const pedido = indexedDB.open(
+            "MangaBR_Organizador",
+            1
+        );
+
+        pedido.onupgradeneeded = () => {
+
+            const db = pedido.result;
+
+            if (!db.objectStoreNames.contains("capitulos")) {
+
+                db.createObjectStore("capitulos");
+
+            }
+
+            if (!db.objectStoreNames.contains("config")) {
+
+                db.createObjectStore("config");
+
+            }
+
+        };
+
+        pedido.onsuccess = () => {
+
+            banco = pedido.result;
+            resolve();
+
+        };
+
+        pedido.onerror = () => reject(pedido.error);
+
+        pedido.onblocked = () => {
+
+            reject(new Error("Banco bloqueado."));
+
+        };
+
+    });
+
+}
+
+function lerBanco(loja, chave) {
+
+    return new Promise((resolve, reject) => {
+
+        const transacao =
+            banco.transaction(loja, "readonly");
+
+        const pedido = transacao
+            .objectStore(loja)
+            .get(chave);
+
+        pedido.onsuccess = () => resolve(pedido.result);
+
+        pedido.onerror = () => reject(pedido.error);
+
+    });
+
+}
+
+function gravarBanco(loja, chave, valor) {
+
+    return new Promise((resolve, reject) => {
+
+        const transacao =
+            banco.transaction(loja, "readwrite");
+
+        transacao.objectStore(loja).put(valor, chave);
+
+        transacao.oncomplete = () => resolve();
+
+        transacao.onerror = () => reject(transacao.error);
+
+        transacao.onabort = () => reject(transacao.error);
+
+    });
+
+}
+
+function salvarCapitulo(numero) {
+
+    const dados = capitulos[numero].map(page => {
+
+        if (!page.file) return null;
+
+        return {
+            file: page.file,
+            name: page.file.name,
+            type: page.file.type,
+            lastModified: page.file.lastModified
+        };
+
+    });
+
+    const versao = ++versaoSalvamento;
+
+    status("Salvando alterações...", "#ffcc66");
+
+    filaSalvamento = filaSalvamento.then(async () => {
+
+        try {
+
+            await gravarBanco(
+                "capitulos",
+                numero,
+                dados
+            );
+
+            if (versao === versaoSalvamento) {
+
+                status("✓ Fotos e ordem salvas automaticamente.");
+
+            }
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            status(
+                "Erro ao salvar! Não feche a página. Verifique o espaço disponível.",
+                "#ff7777"
+            );
+
+        }
+
+    });
+
+}
+
+function salvarAba(numero) {
+
+    filaSalvamento = filaSalvamento.then(async () => {
+
+        try {
+
+            await gravarBanco(
+                "config",
+                "capituloAtual",
+                numero
+            );
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            status(
+                "Não foi possível salvar a aba atual.",
+                "#ff7777"
+            );
+
+        }
+
+    });
+
+}
+
+async function carregarDados() {
+
+    try {
+
+        await abrirBanco();
+
+        for (const numero of numeros) {
+
+            const dados = await lerBanco(
+                "capitulos",
+                numero
+            );
+
+            if (!Array.isArray(dados)) continue;
+
+            capitulos[numero] = dados.map(item => {
+
+                if (!item || !item.file) {
+
+                    return quadradoVazio();
+
+                }
+
+                const file = new File(
+                    [item.file],
+                    item.name,
+                    {
+                        type: item.type,
+                        lastModified: item.lastModified
+                    }
+                );
+
+                return {
+                    file: file,
+                    previewUrl: URL.createObjectURL(file)
+                };
+
+            });
+
+        }
+
+        const ultimaAba = await lerBanco(
+            "config",
+            "capituloAtual"
+        );
+
+        if (numeros.includes(ultimaAba)) {
+
+            capituloAtual = ultimaAba;
+
+        }
+
+        trocarCapitulo(capituloAtual);
+
+        status("✓ Organizador pronto. Salvamento automático ativo.");
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        status(
+            "Não foi possível abrir o armazenamento. Recarregue a página.",
+            "#ff7777"
+        );
+
+        document.querySelectorAll("button").forEach(
+            botao => botao.disabled = true
+        );
+
+    }
+
+}
+
+/* ======================================
+   TROCAR CAPÍTULO
+====================================== */
+
 function trocarCapitulo(numero) {
 
     capituloAtual = numero;
 
-    [2, 3, 4, 5].forEach(n => {
+    numeros.forEach(n => {
 
         document.getElementById("aba" + n)
             .classList.toggle("ativa", numero === n);
@@ -428,26 +727,67 @@ function trocarCapitulo(numero) {
         pastaCapitulo(numero) +
         " com seus nomes originais.";
 
+    salvarAba(numero);
+
     render();
 
 }
+
+/* ======================================
+   ADICIONAR QUADRADO
+====================================== */
 
 function addPage() {
 
-    capitulos[capituloAtual].push({
-        file: null,
-        previewUrl: null
-    });
+    capitulos[capituloAtual].push(
+        quadradoVazio()
+    );
+
+    salvarCapitulo(capituloAtual);
 
     render();
 
 }
+
+/* ======================================
+   COLOCAR FOTO
+====================================== */
+
+function colocarFoto(capitulo, index, file) {
+
+    const pages = capitulos[capitulo];
+
+    while (pages.length <= index) {
+
+        pages.push(quadradoVazio());
+
+    }
+
+    if (pages[index].previewUrl) {
+
+        URL.revokeObjectURL(
+            pages[index].previewUrl
+        );
+
+    }
+
+    pages[index] = {
+        file: file,
+        previewUrl: URL.createObjectURL(file)
+    };
+
+}
+
+/* ======================================
+   MOSTRAR QUADRADOS
+====================================== */
 
 function render() {
 
     grid.innerHTML = "";
 
     const pages = capitulos[capituloAtual];
+    const capitulo = capituloAtual;
 
     pages.forEach((page, index) => {
 
@@ -463,6 +803,7 @@ function render() {
 
             img.src = page.previewUrl;
             img.alt = "Página " + (index + 1);
+            img.loading = "lazy";
 
             preview.appendChild(img);
 
@@ -498,12 +839,9 @@ function render() {
 
             if (!file) return;
 
-            if (page.previewUrl) {
-                URL.revokeObjectURL(page.previewUrl);
-            }
+            colocarFoto(capitulo, index, file);
 
-            page.file = file;
-            page.previewUrl = URL.createObjectURL(file);
+            salvarCapitulo(capitulo);
 
             render();
 
@@ -525,7 +863,7 @@ function render() {
         batch.textContent = "Até 3 fotos daqui";
 
         batch.onclick = () =>
-            escolherLote(capituloAtual, index);
+            escolherLote(capitulo, index);
 
         const up = document.createElement("button");
 
@@ -551,9 +889,20 @@ function render() {
 
         remove.onclick = () => deletePage(index);
 
-        actions.append(choose, batch, up, down, remove);
+        actions.append(
+            choose,
+            batch,
+            up,
+            down,
+            remove
+        );
 
-        info.append(number, filename, input, actions);
+        info.append(
+            number,
+            filename,
+            input,
+            actions
+        );
 
         card.append(preview, info);
 
@@ -561,14 +910,21 @@ function render() {
 
     });
 
-    const filled = pages.filter(page => page.file).length;
+    const filled = pages.filter(
+        page => page.file
+    ).length;
 
-    document.getElementById("count").textContent = filled;
+    document.getElementById("count").textContent =
+        filled + " / " + pages.length;
 
     document.getElementById("result")
         .classList.add("hidden");
 
 }
+
+/* ======================================
+   SELECIONAR ATÉ 3 FOTOS
+====================================== */
 
 function escolherLote(capitulo, inicio) {
 
@@ -622,7 +978,9 @@ function escolherLote(capitulo, inicio) {
     dialog.append(footer);
 
     const refresh = () => {
+
         finish.disabled = !selecionadas.some(Boolean);
+
     };
 
     for (let i = 0; i < 3; i++) {
@@ -673,15 +1031,19 @@ function escolherLote(capitulo, inicio) {
         const update = () => {
 
             if (urls[i]) {
+
                 URL.revokeObjectURL(urls[i]);
                 urls[i] = null;
+
             }
 
             preview.replaceChildren();
 
             if (selecionadas[i]) {
 
-                urls[i] = URL.createObjectURL(selecionadas[i]);
+                urls[i] = URL.createObjectURL(
+                    selecionadas[i]
+                );
 
                 const img = document.createElement("img");
 
@@ -716,6 +1078,7 @@ function escolherLote(capitulo, inicio) {
             selecionadas[i] = input.files[0];
 
             update();
+
             input.value = "";
 
         };
@@ -727,7 +1090,15 @@ function escolherLote(capitulo, inicio) {
 
         };
 
-        slot.append(label, preview, name, input, choose, clear);
+        slot.append(
+            label,
+            preview,
+            name,
+            input,
+            choose,
+            clear
+        );
+
         slots.append(slot);
 
     }
@@ -736,8 +1107,8 @@ function escolherLote(capitulo, inicio) {
 
         const pages = capitulos[capitulo];
 
-        const temSubstituicao = selecionadas.some((file, i) =>
-            file && pages[inicio + i]?.file
+        const temSubstituicao = selecionadas.some(
+            (file, i) => file && pages[inicio + i]?.file
         );
 
         if (
@@ -749,30 +1120,22 @@ function escolherLote(capitulo, inicio) {
 
             if (!file) return;
 
-            const pos = inicio + i;
-
-            while (pages.length <= pos) {
-
-                pages.push({
-                    file: null,
-                    previewUrl: null
-                });
-
-            }
-
-            if (pages[pos].previewUrl) {
-                URL.revokeObjectURL(pages[pos].previewUrl);
-            }
-
-            pages[pos].file = file;
-            pages[pos].previewUrl = URL.createObjectURL(file);
+            colocarFoto(
+                capitulo,
+                inicio + i,
+                file
+            );
 
         });
+
+        salvarCapitulo(capitulo);
 
         dialog.close();
 
         if (capituloAtual === capitulo) {
+
             render();
+
         }
 
     };
@@ -780,7 +1143,9 @@ function escolherLote(capitulo, inicio) {
     dialog.addEventListener("close", () => {
 
         urls.forEach(url => {
+
             if (url) URL.revokeObjectURL(url);
+
         });
 
         dialog.remove();
@@ -792,6 +1157,10 @@ function escolherLote(capitulo, inicio) {
 
 }
 
+/* ======================================
+   MOVER PÁGINAS
+====================================== */
+
 function movePage(index, direction) {
 
     const pages = capitulos[capituloAtual];
@@ -802,9 +1171,15 @@ function movePage(index, direction) {
     [pages[index], pages[target]] =
         [pages[target], pages[index]];
 
+    salvarCapitulo(capituloAtual);
+
     render();
 
 }
+
+/* ======================================
+   EXCLUIR QUADRADO
+====================================== */
 
 function deletePage(index) {
 
@@ -812,24 +1187,36 @@ function deletePage(index) {
     const page = pages[index];
 
     if (page.file && !confirm("Remover esta página?")) {
+
         return;
+
     }
 
     if (page.previewUrl) {
+
         URL.revokeObjectURL(page.previewUrl);
+
     }
 
     pages.splice(index, 1);
+
+    salvarCapitulo(capituloAtual);
 
     render();
 
 }
 
+/* ======================================
+   GERAR HTML
+====================================== */
+
 function generateCode() {
 
     const pages = capitulos[capituloAtual];
 
-    const filled = pages.filter(page => page.file);
+    const filled = pages.filter(
+        page => page.file
+    );
 
     if (filled.length === 0) {
 
@@ -838,7 +1225,9 @@ function generateCode() {
 
     }
 
-    const ultima = pages.findLastIndex(page => page.file);
+    const ultima = pages.findLastIndex(
+        page => page.file
+    );
 
     if (pages.slice(0, ultima + 1).some(page => !page.file)) {
 
@@ -874,7 +1263,6 @@ function generateCode() {
         '    max-width: 900px;\n' +
         '    margin: auto;\n' +
         '}\n\n' +
-
         '.capitulo-leitor img {\n' +
         '    display: block;\n' +
         '    width: 100%;\n' +
@@ -890,6 +1278,10 @@ function generateCode() {
         .classList.remove("hidden");
 
 }
+
+/* ======================================
+   COPIAR HTML
+====================================== */
 
 async function copyCode() {
 
@@ -916,7 +1308,41 @@ async function copyCode() {
 
 }
 
-trocarCapitulo(3);
+/* ======================================
+   AVISO SE AINDA ESTIVER SALVANDO
+====================================== */
+
+window.addEventListener("beforeunload", event => {
+
+    const mensagem =
+        document.getElementById("statusSalvamento").textContent;
+
+    if (mensagem === "Salvando alterações...") {
+
+        event.preventDefault();
+        event.returnValue = "";
+
+    }
+
+});
+
+/* INICIAR ORGANIZADOR */
+
+document.querySelectorAll("button").forEach(
+    botao => botao.disabled = true
+);
+
+carregarDados().then(() => {
+
+    if (!banco) return;
+
+    document.querySelectorAll("button").forEach(
+        botao => botao.disabled = false
+    );
+
+    render();
+
+});
 
 </script>
 
