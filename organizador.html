@@ -265,7 +265,7 @@ textarea {
 
 <header>
     <a href="index.html" class="logo">
-        CENTRALCENTRALMANGA<span>BR</span>
+        MANGA<span>BR</span>
     </a>
 
     <a href="index.html" class="voltar">
@@ -279,19 +279,22 @@ textarea {
 
     <p class="subtitle">
         Escolha o capítulo, coloque as fotos nos quadrados
-        e organize a ordem de leitura. Use o botão de até 3 fotos para preencher páginas seguidas.
+        e organize a ordem de leitura.
+        Use o botão de até 3 fotos para preencher páginas seguidas.
     </p>
 
     <div class="abas">
-        <button id="aba2" class="aba ativa"
+
+        <button id="aba2" class="aba"
             onclick="trocarCapitulo(2)">
             Capítulo 2
         </button>
 
-        <button id="aba3" class="aba"
+        <button id="aba3" class="aba ativa"
             onclick="trocarCapitulo(3)">
             Capítulo 3
         </button>
+
     </div>
 
     <div class="toolbar">
@@ -312,12 +315,12 @@ textarea {
     <section class="generate-area">
 
         <h2 id="tituloGerador">
-            Gerar código do capítulo 2
+            Gerar código do capítulo 3
         </h2>
 
         <p>
             Organize as fotos e gere o HTML do capítulo.
-            O código já vai incluir as linhas separadoras
+            O código já inclui as linhas separadoras
             entre as páginas.
         </p>
 
@@ -348,9 +351,10 @@ textarea {
 </main>
 
 <script>
+
 const grid = document.getElementById("grid");
 
-let capituloAtual = 2;
+let capituloAtual = 3;
 
 const capitulos = {
     2: [],
@@ -358,21 +362,36 @@ const capitulos = {
 };
 
 function criarQuadrados(capitulo, quantidade) {
+
     for (let i = 0; i < quantidade; i++) {
+
         capitulos[capitulo].push({
             file: null,
             previewUrl: null
         });
+
     }
+
 }
 
-// Capítulo 2 começa com 33 quadrados.
-// Capítulo 3 começa com 4 quadrados.
+// Capítulo 2: 33 quadrados.
+// Capítulo 3: 24 quadrados.
 
 criarQuadrados(2, 33);
-criarQuadrados(3, 4);
+criarQuadrados(3, 24);
+
+function pastaCapitulo(numero) {
+
+    if (numero === 3) {
+        return "public/capitulos/capitulo-1/capitulo-3/";
+    }
+
+    return "public/capitulos/capitulo-1/capitulo-2/";
+
+}
 
 function trocarCapitulo(numero) {
+
     capituloAtual = numero;
 
     document.getElementById("aba2")
@@ -386,27 +405,32 @@ function trocarCapitulo(numero) {
 
     document.getElementById("avisoPasta").textContent =
         "As imagens precisam estar na pasta " +
-        "public/capitulos/capitulo-" + numero +
-        "/ com seus nomes originais.";
+        pastaCapitulo(numero) +
+        " com seus nomes originais.";
 
     render();
+
 }
 
 function addPage() {
+
     capitulos[capituloAtual].push({
         file: null,
         previewUrl: null
     });
 
     render();
+
 }
 
 function render() {
+
     grid.innerHTML = "";
 
     const pages = capitulos[capituloAtual];
 
     pages.forEach((page, index) => {
+
         const card = document.createElement("div");
         card.className = "page";
 
@@ -414,12 +438,18 @@ function render() {
         preview.className = "preview";
 
         if (page.previewUrl) {
+
             const img = document.createElement("img");
+
             img.src = page.previewUrl;
             img.alt = "Página " + (index + 1);
+
             preview.appendChild(img);
+
         } else {
+
             preview.textContent = "Quadrado vazio";
+
         }
 
         const info = document.createElement("div");
@@ -437,11 +467,13 @@ function render() {
             : "Nenhuma foto selecionada";
 
         const input = document.createElement("input");
+
         input.type = "file";
         input.accept = "image/*";
         input.className = "file-input";
 
         input.addEventListener("change", event => {
+
             const file = event.target.files[0];
 
             if (!file) return;
@@ -454,6 +486,7 @@ function render() {
             page.previewUrl = URL.createObjectURL(file);
 
             render();
+
         });
 
         const actions = document.createElement("div");
@@ -467,35 +500,45 @@ function render() {
 
         choose.onclick = () => input.click();
 
-        // Selecione até 3 fotos a partir desta página.
         const batch = document.createElement("button");
-        batch.textContent = "Até 3 fotos daqui";
-        batch.title = "Preencher esta página e as próximas";
-        batch.onclick = () => escolherLote(capituloAtual, index);
 
+        batch.textContent = "Até 3 fotos daqui";
+
+        batch.onclick = () =>
+            escolherLote(capituloAtual, index);
 
         const up = document.createElement("button");
+
         up.textContent = "↑";
         up.title = "Mover para cima";
         up.disabled = index === 0;
+
         up.onclick = () => movePage(index, -1);
 
         const down = document.createElement("button");
+
         down.textContent = "↓";
         down.title = "Mover para baixo";
         down.disabled = index === pages.length - 1;
+
         down.onclick = () => movePage(index, 1);
 
         const remove = document.createElement("button");
+
         remove.textContent = "X";
         remove.title = "Remover quadrado";
         remove.className = "remove";
+
         remove.onclick = () => deletePage(index);
 
         actions.append(choose, batch, up, down, remove);
+
         info.append(number, filename, input, actions);
+
         card.append(preview, info);
+
         grid.appendChild(card);
+
     });
 
     const filled = pages.filter(page => page.file).length;
@@ -504,104 +547,228 @@ function render() {
 
     document.getElementById("result")
         .classList.add("hidden");
+
 }
 
-// Selecione cada foto separadamente na ordem desejada.
 function escolherLote(capitulo, inicio) {
+
     const selecionadas = [null, null, null];
     const urls = [null, null, null];
+
     const dialog = document.createElement("dialog");
-    dialog.style.cssText = "background:#191919;color:#eee;border:1px solid #555;border-radius:14px;padding:20px;width:min(94vw,620px);max-height:90vh;overflow:auto;";
+
+    dialog.style.cssText =
+        "background:#191919;color:#eee;border:1px solid #555;" +
+        "border-radius:14px;padding:20px;width:min(94vw,620px);" +
+        "max-height:90vh;overflow:auto;";
+
     const title = document.createElement("h2");
     title.textContent = "Selecionar até 3 fotos";
+
     const help = document.createElement("p");
-    help.textContent = "Escolha cada foto na ordem que você quer. Depois clique em Concluir.";
+
+    help.textContent =
+        "Escolha cada foto na ordem desejada e clique em Concluir.";
+
     help.style.cssText = "margin:10px 0 16px;color:#aaa;";
+
     dialog.append(title, help);
+
     const slots = document.createElement("div");
-    slots.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;";
+
+    slots.style.cssText =
+        "display:grid;grid-template-columns:" +
+        "repeat(auto-fit,minmax(130px,1fr));gap:10px;";
+
     dialog.append(slots);
+
     const finish = document.createElement("button");
+
     finish.className = "primary";
     finish.textContent = "Concluir e preencher quadros";
     finish.disabled = true;
+
     const cancel = document.createElement("button");
+
     cancel.textContent = "Cancelar";
     cancel.onclick = () => dialog.close();
+
     const footer = document.createElement("div");
-    footer.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;";
-    footer.append(finish,cancel);
+
+    footer.style.cssText =
+        "display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;";
+
+    footer.append(finish, cancel);
     dialog.append(footer);
+
     const refresh = () => {
         finish.disabled = !selecionadas.some(Boolean);
     };
-    for (let i=0;i<3;i++) {
+
+    for (let i = 0; i < 3; i++) {
+
         const slot = document.createElement("div");
-        slot.style.cssText = "background:#252525;border:1px solid #444;border-radius:8px;padding:10px;min-width:0;";
+
+        slot.style.cssText =
+            "background:#252525;border:1px solid #444;" +
+            "border-radius:8px;padding:10px;min-width:0;";
+
         const label = document.createElement("p");
-        label.textContent = "Foto " + (i+1) + " → Página " + (inicio+i+1);
+
+        label.textContent =
+            "Foto " + (i + 1) + " → Página " + (inicio + i + 1);
+
         const preview = document.createElement("div");
-        preview.style.cssText = "height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#aaa;margin:8px 0;";
+
+        preview.style.cssText =
+            "height:120px;display:flex;align-items:center;" +
+            "justify-content:center;overflow:hidden;" +
+            "color:#aaa;margin:8px 0;";
+
         preview.textContent = "Vazio";
+
         const input = document.createElement("input");
-        input.type = "file"; input.accept = "image/*"; input.hidden = true;
+
+        input.type = "file";
+        input.accept = "image/*";
+        input.hidden = true;
+
         const choose = document.createElement("button");
-        choose.textContent = "Escolher foto " + (i+1);
+
+        choose.textContent = "Escolher foto " + (i + 1);
         choose.onclick = () => input.click();
+
         const clear = document.createElement("button");
-        clear.textContent = "Limpar"; clear.disabled = true;
+
+        clear.textContent = "Limpar";
+        clear.disabled = true;
         clear.style.marginTop = "5px";
+
         const name = document.createElement("p");
-        name.style.cssText = "font-size:11px;overflow-wrap:anywhere;color:#aaa;margin:5px 0;";
+
+        name.style.cssText =
+            "font-size:11px;overflow-wrap:anywhere;" +
+            "color:#aaa;margin:5px 0;";
+
         const update = () => {
-            if (urls[i]) URL.revokeObjectURL(urls[i]);
+
+            if (urls[i]) {
+                URL.revokeObjectURL(urls[i]);
+            }
+
             preview.replaceChildren();
+
             if (selecionadas[i]) {
+
                 urls[i] = URL.createObjectURL(selecionadas[i]);
+
                 const img = document.createElement("img");
-                img.src = urls[i]; img.style.cssText = "width:100%;height:100%;object-fit:contain;";
+
+                img.src = urls[i];
+
+                img.style.cssText =
+                    "width:100%;height:100%;object-fit:contain;";
+
                 preview.append(img);
+
                 name.textContent = selecionadas[i].name;
                 choose.textContent = "Trocar foto";
                 clear.disabled = false;
+
             } else {
-                preview.textContent = "Vazio"; name.textContent = "";
-                choose.textContent = "Escolher foto " + (i+1); clear.disabled = true;
+
+                preview.textContent = "Vazio";
+                name.textContent = "";
+                choose.textContent = "Escolher foto " + (i + 1);
+                clear.disabled = true;
+
             }
+
             refresh();
+
         };
+
         input.onchange = () => {
+
             if (!input.files[0]) return;
+
             selecionadas[i] = input.files[0];
-            update(); input.value = "";
+
+            update();
+            input.value = "";
+
         };
-        clear.onclick = () => { selecionadas[i] = null; update(); };
-        slot.append(label,preview,name,input,choose,clear); slots.append(slot);
+
+        clear.onclick = () => {
+
+            selecionadas[i] = null;
+            update();
+
+        };
+
+        slot.append(label, preview, name, input, choose, clear);
+        slots.append(slot);
+
     }
+
     finish.onclick = () => {
+
         const pages = capitulos[capitulo];
-        if (selecionadas.some((f,i) => f && pages[inicio+i]?.file) &&
-            !confirm("Alguns quadros já têm fotos. Substituir somente esses quadros?")) return;
-        selecionadas.forEach((file,i) => {
+
+        if (
+            selecionadas.some((f, i) => f && pages[inicio + i]?.file) &&
+            !confirm("Substituir as fotos dos quadros preenchidos?")
+        ) return;
+
+        selecionadas.forEach((file, i) => {
+
             if (!file) return;
-            const pos = inicio+i;
-            while (pages.length <= pos) pages.push({file:null,previewUrl:null});
-            if (pages[pos].previewUrl) URL.revokeObjectURL(pages[pos].previewUrl);
+
+            const pos = inicio + i;
+
+            while (pages.length <= pos) {
+
+                pages.push({
+                    file: null,
+                    previewUrl: null
+                });
+
+            }
+
+            if (pages[pos].previewUrl) {
+                URL.revokeObjectURL(pages[pos].previewUrl);
+            }
+
             pages[pos].file = file;
             pages[pos].previewUrl = URL.createObjectURL(file);
+
         });
+
         dialog.close();
-        if (capituloAtual === capitulo) render();
+
+        if (capituloAtual === capitulo) {
+            render();
+        }
+
     };
+
     dialog.addEventListener("close", () => {
-        urls.forEach(url => { if (url) URL.revokeObjectURL(url); });
+
+        urls.forEach(url => {
+            if (url) URL.revokeObjectURL(url);
+        });
+
         dialog.remove();
-    }, {once:true});
+
+    }, { once: true });
+
     document.body.append(dialog);
     dialog.showModal();
+
 }
 
 function movePage(index, direction) {
+
     const pages = capitulos[capituloAtual];
     const target = index + direction;
 
@@ -611,11 +778,17 @@ function movePage(index, direction) {
         [pages[target], pages[index]];
 
     render();
+
 }
 
 function deletePage(index) {
+
     const pages = capitulos[capituloAtual];
     const page = pages[index];
+
+    if (page.file && !confirm("Remover esta página?")) {
+        return;
+    }
 
     if (page.previewUrl) {
         URL.revokeObjectURL(page.previewUrl);
@@ -624,28 +797,41 @@ function deletePage(index) {
     pages.splice(index, 1);
 
     render();
+
 }
 
 function generateCode() {
-    const filled = capitulos[capituloAtual]
-        .filter(page => page.file);
-
-    if (filled.length === 0) {
-        alert("Adicione pelo menos uma foto primeiro!");
-        return;
-    }
 
     const pages = capitulos[capituloAtual];
-    const ultima = pages.findLastIndex(page => page.file);
-    if (pages.slice(0, ultima + 1).some(page => !page.file)) {
-        alert("Preencha os quadrados vazios antes da última foto para manter a ordem.");
+
+    const filled = pages.filter(page => page.file);
+
+    if (filled.length === 0) {
+
+        alert("Adicione pelo menos uma foto primeiro!");
         return;
+
+    }
+
+    const ultima = pages.findLastIndex(page => page.file);
+
+    if (pages.slice(0, ultima + 1).some(page => !page.file)) {
+
+        alert(
+            "Preencha os quadrados vazios antes da última foto " +
+            "para manter a ordem."
+        );
+
+        return;
+
     }
 
     const paths = filled.map(page => {
-        return "/public/capitulos/capitulo-" +
-            capituloAtual + "/" +
+
+        return "/" +
+            pastaCapitulo(capituloAtual) +
             encodeURIComponent(page.file.name);
+
     });
 
     const code =
@@ -677,15 +863,21 @@ function generateCode() {
 
     document.getElementById("result")
         .classList.remove("hidden");
+
 }
 
 async function copyCode() {
+
     const textarea = document.getElementById("htmlCode");
 
     try {
+
         await navigator.clipboard.writeText(textarea.value);
+
         alert("Código copiado!");
+
     } catch (error) {
+
         textarea.focus();
         textarea.select();
 
@@ -694,10 +886,13 @@ async function copyCode() {
         alert(copiado
             ? "Código copiado!"
             : "Selecione o código e copie manualmente.");
+
     }
+
 }
 
-trocarCapitulo(2);
+trocarCapitulo(3);
+
 </script>
 
 </body>
