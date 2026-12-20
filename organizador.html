@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -92,14 +93,14 @@ button:disabled {
 }
 
 .abas {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-bottom: 25px;
 }
 
 .aba {
-    flex: 1;
-    padding: 15px;
+    padding: 15px 5px;
     font-size: 16px;
 }
 
@@ -250,6 +251,10 @@ textarea {
 }
 
 @media(max-width: 500px) {
+    .abas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -293,6 +298,16 @@ textarea {
         <button id="aba3" class="aba ativa"
             onclick="trocarCapitulo(3)">
             Capítulo 3
+        </button>
+
+        <button id="aba4" class="aba"
+            onclick="trocarCapitulo(4)">
+            Capítulo 4
+        </button>
+
+        <button id="aba5" class="aba"
+            onclick="trocarCapitulo(5)">
+            Capítulo 5
         </button>
 
     </div>
@@ -356,9 +371,18 @@ const grid = document.getElementById("grid");
 
 let capituloAtual = 3;
 
+const quantidades = {
+    2: 33,
+    3: 24,
+    4: 23,
+    5: 28
+};
+
 const capitulos = {
     2: [],
-    3: []
+    3: [],
+    4: [],
+    5: []
 };
 
 function criarQuadrados(capitulo, quantidade) {
@@ -374,19 +398,14 @@ function criarQuadrados(capitulo, quantidade) {
 
 }
 
-// Capítulo 2: 33 quadrados.
-// Capítulo 3: 24 quadrados.
-
-criarQuadrados(2, 33);
-criarQuadrados(3, 24);
+Object.keys(quantidades).forEach(numero => {
+    criarQuadrados(Number(numero), quantidades[numero]);
+});
 
 function pastaCapitulo(numero) {
 
-    if (numero === 3) {
-        return "public/capitulos/capitulo-1/capitulo-3/";
-    }
-
-    return "public/capitulos/capitulo-1/capitulo-2/";
+    return "public/capitulos/capitulo-1/capitulo-" +
+        numero + "/";
 
 }
 
@@ -394,11 +413,12 @@ function trocarCapitulo(numero) {
 
     capituloAtual = numero;
 
-    document.getElementById("aba2")
-        .classList.toggle("ativa", numero === 2);
+    [2, 3, 4, 5].forEach(n => {
 
-    document.getElementById("aba3")
-        .classList.toggle("ativa", numero === 3);
+        document.getElementById("aba" + n)
+            .classList.toggle("ativa", numero === n);
+
+    });
 
     document.getElementById("tituloGerador").textContent =
         "Gerar código do capítulo " + numero;
@@ -654,6 +674,7 @@ function escolherLote(capitulo, inicio) {
 
             if (urls[i]) {
                 URL.revokeObjectURL(urls[i]);
+                urls[i] = null;
             }
 
             preview.replaceChildren();
@@ -715,8 +736,12 @@ function escolherLote(capitulo, inicio) {
 
         const pages = capitulos[capitulo];
 
+        const temSubstituicao = selecionadas.some((file, i) =>
+            file && pages[inicio + i]?.file
+        );
+
         if (
-            selecionadas.some((f, i) => f && pages[inicio + i]?.file) &&
+            temSubstituicao &&
             !confirm("Substituir as fotos dos quadros preenchidos?")
         ) return;
 
