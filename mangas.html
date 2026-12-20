@@ -8,7 +8,6 @@
 <title>MangaBR — Biblioteca de Mangás</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -56,17 +55,13 @@ header {
     height: 75px;
     background: #111111;
     border-bottom: 1px solid #292929;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 7%;
-
     position: sticky;
     top: 0;
     z-index: 10;
-
     animation: entrada 0.6s ease-out;
 }
 
@@ -74,10 +69,8 @@ header {
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 1px;
-
     color: white;
     text-decoration: none;
-
     cursor: pointer;
     transition: 0.2s;
 }
@@ -117,11 +110,9 @@ nav a:hover {
 .search-box {
     width: 100%;
     padding: 15px 18px;
-
     background: #171717;
     border: 1px solid #333333;
     border-radius: 9px;
-
     color: white;
     outline: none;
     font-size: 15px;
@@ -137,14 +128,12 @@ main {
     max-width: 1200px;
     margin: auto;
     padding: 30px 7% 70px;
-
     animation: entrada 0.9s ease-out;
 }
 
 .section-title {
     font-size: 21px;
     margin-bottom: 22px;
-
     border-left: 4px solid #888888;
     padding-left: 12px;
 }
@@ -160,15 +149,11 @@ main {
 
     border: 1px solid #333333;
     border-radius: 15px;
-
     padding: 25px;
-
     display: flex;
     gap: 30px;
     align-items: center;
-
     margin-bottom: 45px;
-
     animation: entrada 1s ease-out;
 }
 
@@ -179,13 +164,10 @@ main {
 .cover {
     width: 230px;
     height: 315px;
-
     object-fit: cover;
-
     border-radius: 9px;
     background: #252525;
     border: 1px solid #444444;
-
     display: block;
 }
 
@@ -195,15 +177,11 @@ main {
 
 .tag {
     display: inline-block;
-
     background: #303030;
     color: #dddddd;
-
     border: 1px solid #454545;
-
     padding: 6px 11px;
     border-radius: 5px;
-
     font-size: 11px;
     margin-bottom: 15px;
 }
@@ -241,19 +219,14 @@ main {
 
 .button {
     display: inline-block;
-
     padding: 13px 22px;
     margin-top: 20px;
-
     background: #eeeeee;
     color: #111111;
-
     text-decoration: none;
     border-radius: 6px;
-
     font-weight: bold;
     font-size: 13px;
-
     transition: 0.2s;
 }
 
@@ -262,6 +235,10 @@ main {
 }
 
 /* CAPÍTULOS */
+
+#capitulos {
+    scroll-margin-top: 95px;
+}
 
 .chapter-list {
     display: grid;
@@ -272,13 +249,10 @@ main {
     background: #171717;
     border: 1px solid #303030;
     border-radius: 9px;
-
     padding: 19px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     transition: 0.2s;
 }
 
@@ -302,11 +276,9 @@ main {
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
-
     padding: 10px 16px;
     border-radius: 6px;
     background: #303030;
-
     transition: 0.2s;
 }
 
@@ -315,12 +287,26 @@ main {
     color: #111111;
 }
 
+/* NOVO CAPÍTULO */
+
+.novo {
+    display: inline-block;
+    background: #254b32;
+    color: #a8f0bb;
+    border: 1px solid #39784b;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 5px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
 /* LEITOR */
 
 .reader-section {
     margin-top: 55px;
     padding: 25px;
-
     background: #141414;
     border: 1px solid #303030;
     border-radius: 12px;
@@ -341,10 +327,8 @@ main {
 footer {
     background: #111111;
     border-top: 1px solid #292929;
-
     text-align: center;
     padding: 30px 15px;
-
     color: #777777;
     font-size: 12px;
 }
@@ -411,7 +395,6 @@ footer strong {
         font-size: 22px;
     }
 }
-
 </style>
 </head>
 
@@ -496,7 +479,7 @@ footer strong {
                 </span>
 
                 <span>
-                    <strong>Capítulos:</strong> 2
+                    <strong>Capítulos:</strong> 3
                 </span>
 
                 <span>
@@ -522,6 +505,29 @@ footer strong {
         </h2>
 
         <div class="chapter-list">
+
+            <!-- CAPÍTULO 3 -->
+
+            <div class="chapter">
+
+                <div>
+
+                    <h3>
+                        Capítulo 3
+                        <span class="novo">NOVO</span>
+                    </h3>
+
+                    <p>
+                        24 páginas
+                    </p>
+
+                </div>
+
+                <a href="capitulo-3.html">
+                    LER →
+                </a>
+
+            </div>
 
             <!-- CAPÍTULO 2 -->
 
@@ -610,7 +616,6 @@ footer strong {
 <!-- PESQUISA -->
 
 <script>
-
 function pesquisarManga() {
 
     const pesquisa = document
@@ -631,7 +636,6 @@ function pesquisarManga() {
     });
 
 }
-
 </script>
 
 </body>
