@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -39,7 +38,7 @@ header {
     color: #888;
 }
 
-header a:last-child {
+.voltar {
     color: #aaa;
     text-decoration: none;
     font-size: 13px;
@@ -57,9 +56,58 @@ h1 {
 }
 
 .subtitle {
-    color: #888;
+    color: #999;
     margin-bottom: 25px;
     line-height: 1.5;
+}
+
+button {
+    border: 1px solid #444;
+    background: #252525;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #383838;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.primary {
+    background: #eee;
+    color: #111;
+    border-color: #eee;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #ccc;
+}
+
+.abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.aba {
+    flex: 1;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.aba.ativa {
+    background: #eee;
+    color: #111;
+    border-color: #eee;
+    font-weight: bold;
 }
 
 .toolbar {
@@ -85,32 +133,6 @@ h1 {
     font-size: 20px;
 }
 
-button {
-    border: 1px solid #444;
-    background: #252525;
-    color: white;
-    padding: 11px 15px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 13px;
-    transition: .2s;
-}
-
-button:hover {
-    background: #383838;
-}
-
-.primary {
-    background: #eee;
-    color: #111;
-    border-color: #eee;
-    font-weight: bold;
-}
-
-.primary:hover {
-    background: #ccc;
-}
-
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
@@ -123,12 +145,6 @@ button:hover {
     border-radius: 10px;
     overflow: hidden;
     min-width: 0;
-    animation: appear .25s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 .preview {
@@ -139,10 +155,9 @@ button:hover {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    color: #777;
+    color: #888;
     font-size: 13px;
     text-align: center;
-    padding: 10px;
 }
 
 .preview img {
@@ -162,10 +177,10 @@ button:hover {
 }
 
 .filename {
-    color: #777;
-    font-size: 10px;
+    color: #999;
+    font-size: 11px;
     overflow-wrap: anywhere;
-    min-height: 25px;
+    min-height: 28px;
     margin-bottom: 8px;
 }
 
@@ -180,8 +195,8 @@ button:hover {
     flex: 1;
 }
 
-.page-actions .remove {
-    color: #e18a8a;
+.remove {
+    color: #ff9999;
 }
 
 .file-input {
@@ -202,7 +217,7 @@ button:hover {
 }
 
 .generate-area p {
-    color: #888;
+    color: #aaa;
     font-size: 13px;
     line-height: 1.5;
     margin-bottom: 15px;
@@ -220,7 +235,7 @@ textarea {
     font-family: monospace;
     font-size: 12px;
     line-height: 1.5;
-    margin-top: 15px;
+    margin: 15px 0;
 }
 
 .hidden {
@@ -228,9 +243,9 @@ textarea {
 }
 
 .notice {
-    color: #888;
+    color: #999;
     font-size: 12px;
-    margin-top: 13px;
+    margin-top: 15px;
     line-height: 1.6;
 }
 
@@ -238,6 +253,7 @@ textarea {
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
     .preview {
         height: 170px;
     }
@@ -248,33 +264,61 @@ textarea {
 <body>
 
 <header>
-    <a href="index.html" class="logo">MANGA<span>BR</span></a>
-    <a href="index.html">Voltar ao site</a>
+    <a href="index.html" class="logo">
+        MANGA<span>BR</span>
+    </a>
+
+    <a href="index.html" class="voltar">
+        ← Voltar ao site
+    </a>
 </header>
 
 <main>
+
     <h1>Organizador de páginas</h1>
+
     <p class="subtitle">
-        Coloque uma imagem em cada quadrado e organize seu capítulo na ordem correta.
+        Escolha o capítulo, coloque as fotos nos quadrados
+        e organize a ordem de leitura.
     </p>
 
+    <div class="abas">
+        <button id="aba2" class="aba ativa"
+            onclick="trocarCapitulo(2)">
+            Capítulo 2
+        </button>
+
+        <button id="aba3" class="aba"
+            onclick="trocarCapitulo(3)">
+            Capítulo 3
+        </button>
+    </div>
+
     <div class="toolbar">
+
         <div class="counter">
-            <strong id="count">0</strong> páginas adicionadas
+            <strong id="count">0</strong>
+            páginas adicionadas
         </div>
 
         <button class="primary" onclick="addPage()">
             + Novo quadrado
         </button>
+
     </div>
 
     <div class="grid" id="grid"></div>
 
     <section class="generate-area">
-        <h2>Gerar código do capítulo</h2>
+
+        <h2 id="tituloGerador">
+            Gerar código do capítulo 2
+        </h2>
+
         <p>
-            Quando terminar de organizar suas imagens, gere o código HTML
-            para colocar no leitor do MangaBR.
+            Organize as fotos e gere o HTML do capítulo.
+            O código já vai incluir as linhas separadoras
+            entre as páginas.
         </p>
 
         <button class="primary" onclick="generateCode()">
@@ -282,37 +326,85 @@ textarea {
         </button>
 
         <div id="result" class="hidden">
+
             <textarea id="htmlCode" readonly></textarea>
+
             <button class="primary" onclick="copyCode()">
                 Copiar código
             </button>
+
         </div>
 
+        <p class="notice" id="avisoPasta"></p>
+
         <p class="notice">
-            As imagens precisam estar na pasta
-            public/capitulos/capitulo-1/ com seus nomes originais.
+            Selecionar fotos aqui não envia os arquivos
+            para o GitHub. Envie as imagens para a pasta
+            do capítulo antes de publicar o HTML.
         </p>
+
     </section>
+
 </main>
 
 <script>
 const grid = document.getElementById("grid");
-let pages = [];
-let nextId = 1;
+
+let capituloAtual = 2;
+
+const capitulos = {
+    2: [],
+    3: []
+};
+
+function criarQuadrados(capitulo, quantidade) {
+    for (let i = 0; i < quantidade; i++) {
+        capitulos[capitulo].push({
+            file: null,
+            previewUrl: null
+        });
+    }
+}
+
+// Capítulo 2 começa com 33 quadrados.
+// Capítulo 3 começa com 4 quadrados.
+
+criarQuadrados(2, 33);
+criarQuadrados(3, 4);
+
+function trocarCapitulo(numero) {
+    capituloAtual = numero;
+
+    document.getElementById("aba2")
+        .classList.toggle("ativa", numero === 2);
+
+    document.getElementById("aba3")
+        .classList.toggle("ativa", numero === 3);
+
+    document.getElementById("tituloGerador").textContent =
+        "Gerar código do capítulo " + numero;
+
+    document.getElementById("avisoPasta").textContent =
+        "As imagens precisam estar na pasta " +
+        "public/capitulos/capitulo-" + numero +
+        "/ com seus nomes originais.";
+
+    render();
+}
 
 function addPage() {
-    const page = {
-        id: nextId++,
+    capitulos[capituloAtual].push({
         file: null,
         previewUrl: null
-    };
+    });
 
-    pages.push(page);
     render();
 }
 
 function render() {
     grid.innerHTML = "";
+
+    const pages = capitulos[capituloAtual];
 
     pages.forEach((page, index) => {
         const card = document.createElement("div");
@@ -324,6 +416,7 @@ function render() {
         if (page.previewUrl) {
             const img = document.createElement("img");
             img.src = page.previewUrl;
+            img.alt = "Página " + (index + 1);
             preview.appendChild(img);
         } else {
             preview.textContent = "Quadrado vazio";
@@ -338,6 +431,7 @@ function render() {
 
         const filename = document.createElement("div");
         filename.className = "filename";
+
         filename.textContent = page.file
             ? page.file.name
             : "Nenhuma foto selecionada";
@@ -349,6 +443,7 @@ function render() {
 
         input.addEventListener("change", event => {
             const file = event.target.files[0];
+
             if (!file) return;
 
             if (page.previewUrl) {
@@ -357,6 +452,7 @@ function render() {
 
             page.file = file;
             page.previewUrl = URL.createObjectURL(file);
+
             render();
         });
 
@@ -364,7 +460,11 @@ function render() {
         actions.className = "page-actions";
 
         const choose = document.createElement("button");
-        choose.textContent = page.file ? "Trocar foto" : "Adicionar foto";
+
+        choose.textContent = page.file
+            ? "Trocar foto"
+            : "Adicionar foto";
+
         choose.onclick = () => input.click();
 
         const up = document.createElement("button");
@@ -392,21 +492,27 @@ function render() {
     });
 
     const filled = pages.filter(page => page.file).length;
+
     document.getElementById("count").textContent = filled;
 
-    document.getElementById("result").classList.add("hidden");
+    document.getElementById("result")
+        .classList.add("hidden");
 }
 
 function movePage(index, direction) {
+    const pages = capitulos[capituloAtual];
     const target = index + direction;
 
     if (target < 0 || target >= pages.length) return;
 
-    [pages[index], pages[target]] = [pages[target], pages[index]];
+    [pages[index], pages[target]] =
+        [pages[target], pages[index]];
+
     render();
 }
 
 function deletePage(index) {
+    const pages = capitulos[capituloAtual];
     const page = pages[index];
 
     if (page.previewUrl) {
@@ -414,11 +520,13 @@ function deletePage(index) {
     }
 
     pages.splice(index, 1);
+
     render();
 }
 
 function generateCode() {
-    const filled = pages.filter(page => page.file);
+    const filled = capitulos[capituloAtual]
+        .filter(page => page.file);
 
     if (filled.length === 0) {
         alert("Adicione pelo menos uma foto primeiro!");
@@ -426,22 +534,40 @@ function generateCode() {
     }
 
     const paths = filled.map(page => {
-        return "/public/capitulos/capitulo-1/" +
+        return "/public/capitulos/capitulo-" +
+            capituloAtual + "/" +
             encodeURIComponent(page.file.name);
     });
 
-    const code = `<div class="capitulo-leitor">\n` +
+    const code =
+        '<div class="capitulo-leitor">\n\n' +
+
         paths.map((path, index) =>
-            `  <img src="${path}" alt="Página ${index + 1}" loading="lazy">`
+            `    <img src="${path}" alt="Página ${index + 1}" loading="lazy">`
         ).join("\n") +
-        `\n</div>\n\n` +
-        `<style>\n` +
-        `.capitulo-leitor { width: 100%; max-width: 900px; margin: auto; }\n` +
-        `.capitulo-leitor img { display: block; width: 100%; height: auto; }\n` +
-        `</style>`;
+
+        '\n\n</div>\n\n' +
+
+        '<style>\n' +
+        '.capitulo-leitor {\n' +
+        '    width: 100%;\n' +
+        '    max-width: 900px;\n' +
+        '    margin: auto;\n' +
+        '}\n\n' +
+
+        '.capitulo-leitor img {\n' +
+        '    display: block;\n' +
+        '    width: 100%;\n' +
+        '    height: auto;\n' +
+        '    margin: 0 auto 8px;\n' +
+        '    border-bottom: 3px solid #333;\n' +
+        '}\n' +
+        '</style>';
 
     document.getElementById("htmlCode").value = code;
-    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("result")
+        .classList.remove("hidden");
 }
 
 async function copyCode() {
@@ -451,16 +577,18 @@ async function copyCode() {
         await navigator.clipboard.writeText(textarea.value);
         alert("Código copiado!");
     } catch (error) {
+        textarea.focus();
         textarea.select();
-        document.execCommand("copy");
-        alert("Código copiado!");
+
+        const copiado = document.execCommand("copy");
+
+        alert(copiado
+            ? "Código copiado!"
+            : "Selecione o código e copie manualmente.");
     }
 }
 
-// Começar com quatro quadrados vazios.
-for (let i = 0; i < 4; i++) {
-    addPage();
-}
+trocarCapitulo(2);
 </script>
 
 </body>
