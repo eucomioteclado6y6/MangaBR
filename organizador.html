@@ -265,7 +265,7 @@ textarea {
 
 <header>
     <a href="index.html" class="logo">
-        CENTRALMANGA<span>BR</span>
+        CENTRALCENTRALMANGA<span>BR</span>
     </a>
 
     <a href="index.html" class="voltar">
@@ -506,44 +506,99 @@ function render() {
         .classList.add("hidden");
 }
 
-// A seleção fica vinculada ao capítulo e à página de origem.
+// Selecione cada foto separadamente na ordem desejada.
 function escolherLote(capitulo, inicio) {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "image/*";
-    input.multiple = true;
-    input.style.display = "none";
-    document.body.appendChild(input);
-
-    input.addEventListener("change", () => {
-        const files = Array.from(input.files || []);
-        input.remove();
-        if (!files.length) return;
-        if (files.length > 3) {
-            alert("Selecione no máximo 3 fotos por vez.");
-            return;
-        }
-        // Ordena naturalmente: 1, 2, 3... 10, 11...
-        files.sort((a, b) => a.name.localeCompare(b.name, "pt-BR", {
-            numeric: true, sensitivity: "base"
-        }));
-        const pages = capitulos[capitulo];
-        const ocupadas = files.some((_, i) => pages[inicio + i]?.file);
-        if (ocupadas && !confirm("Já há fotos nessas páginas. Substituir?")) return;
-        files.forEach((file, i) => {
-            const pos = inicio + i;
-            while (pages.length <= pos) {
-                pages.push({ file: null, previewUrl: null });
+    const selecionadas = [null, null, null];
+    const urls = [null, null, null];
+    const dialog = document.createElement("dialog");
+    dialog.style.cssText = "background:#191919;color:#eee;border:1px solid #555;border-radius:14px;padding:20px;width:min(94vw,620px);max-height:90vh;overflow:auto;";
+    const title = document.createElement("h2");
+    title.textContent = "Selecionar até 3 fotos";
+    const help = document.createElement("p");
+    help.textContent = "Escolha cada foto na ordem que você quer. Depois clique em Concluir.";
+    help.style.cssText = "margin:10px 0 16px;color:#aaa;";
+    dialog.append(title, help);
+    const slots = document.createElement("div");
+    slots.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;";
+    dialog.append(slots);
+    const finish = document.createElement("button");
+    finish.className = "primary";
+    finish.textContent = "Concluir e preencher quadros";
+    finish.disabled = true;
+    const cancel = document.createElement("button");
+    cancel.textContent = "Cancelar";
+    cancel.onclick = () => dialog.close();
+    const footer = document.createElement("div");
+    footer.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;";
+    footer.append(finish,cancel);
+    dialog.append(footer);
+    const refresh = () => {
+        finish.disabled = !selecionadas.some(Boolean);
+    };
+    for (let i=0;i<3;i++) {
+        const slot = document.createElement("div");
+        slot.style.cssText = "background:#252525;border:1px solid #444;border-radius:8px;padding:10px;min-width:0;";
+        const label = document.createElement("p");
+        label.textContent = "Foto " + (i+1) + " → Página " + (inicio+i+1);
+        const preview = document.createElement("div");
+        preview.style.cssText = "height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#aaa;margin:8px 0;";
+        preview.textContent = "Vazio";
+        const input = document.createElement("input");
+        input.type = "file"; input.accept = "image/*"; input.hidden = true;
+        const choose = document.createElement("button");
+        choose.textContent = "Escolher foto " + (i+1);
+        choose.onclick = () => input.click();
+        const clear = document.createElement("button");
+        clear.textContent = "Limpar"; clear.disabled = true;
+        clear.style.marginTop = "5px";
+        const name = document.createElement("p");
+        name.style.cssText = "font-size:11px;overflow-wrap:anywhere;color:#aaa;margin:5px 0;";
+        const update = () => {
+            if (urls[i]) URL.revokeObjectURL(urls[i]);
+            preview.replaceChildren();
+            if (selecionadas[i]) {
+                urls[i] = URL.createObjectURL(selecionadas[i]);
+                const img = document.createElement("img");
+                img.src = urls[i]; img.style.cssText = "width:100%;height:100%;object-fit:contain;";
+                preview.append(img);
+                name.textContent = selecionadas[i].name;
+                choose.textContent = "Trocar foto";
+                clear.disabled = false;
+            } else {
+                preview.textContent = "Vazio"; name.textContent = "";
+                choose.textContent = "Escolher foto " + (i+1); clear.disabled = true;
             }
-            const page = pages[pos];
-            if (page.previewUrl) URL.revokeObjectURL(page.previewUrl);
-            page.file = file;
-            page.previewUrl = URL.createObjectURL(file);
+            refresh();
+        };
+        input.onchange = () => {
+            if (!input.files[0]) return;
+            selecionadas[i] = input.files[0];
+            update(); input.value = "";
+        };
+        clear.onclick = () => { selecionadas[i] = null; update(); };
+        slot.append(label,preview,name,input,choose,clear); slots.append(slot);
+    }
+    finish.onclick = () => {
+        const pages = capitulos[capitulo];
+        if (selecionadas.some((f,i) => f && pages[inicio+i]?.file) &&
+            !confirm("Alguns quadros já têm fotos. Substituir somente esses quadros?")) return;
+        selecionadas.forEach((file,i) => {
+            if (!file) return;
+            const pos = inicio+i;
+            while (pages.length <= pos) pages.push({file:null,previewUrl:null});
+            if (pages[pos].previewUrl) URL.revokeObjectURL(pages[pos].previewUrl);
+            pages[pos].file = file;
+            pages[pos].previewUrl = URL.createObjectURL(file);
         });
+        dialog.close();
         if (capituloAtual === capitulo) render();
-    }, { once: true });
-    input.addEventListener("cancel", () => input.remove(), { once: true });
-    input.click();
+    };
+    dialog.addEventListener("close", () => {
+        urls.forEach(url => { if (url) URL.revokeObjectURL(url); });
+        dialog.remove();
+    }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
 }
 
 function movePage(index, direction) {
