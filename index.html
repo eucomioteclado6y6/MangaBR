@@ -20,616 +20,416 @@ html {
 
 body {
     background: #090909;
-    color: #eeeeee;
+    color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
-    animation: aparecer 0.7s ease-out;
-}
-
-/* ANIMAÇÕES */
-
-@keyframes entrada {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
-    animation: entrada 0.6s ease-out;
-}
-
-main {
-    animation: entrada 0.9s ease-out;
-}
-
-/* CABEÇALHO */
-
-header {
-    height: 75px;
     background: #111111;
     border-bottom: 1px solid #292929;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
+.header-container {
+    max-width: 1200px;
+    margin: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    padding: 0 7%;
-
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
     text-decoration: none;
-
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.logo:hover {
-    opacity: 0.7;
 }
 
 .logo span {
-    color: #888888;
+    color: #a855f7;
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 20px;
 }
 
 nav a {
-    color: #bbbbbb;
+    color: #dddddd;
     text-decoration: none;
-    font-size: 14px;
     transition: 0.2s;
 }
 
 nav a:hover {
-    color: white;
+    color: #a855f7;
 }
-
-/* PESQUISA */
-
-.search-area {
-    padding: 35px 7% 10px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.search-box {
-    width: 100%;
-    padding: 15px 18px;
-
-    background: #171717;
-    border: 1px solid #333333;
-    border-radius: 9px;
-
-    color: white;
-    outline: none;
-    font-size: 15px;
-}
-
-.search-box:focus {
-    border-color: #888888;
-}
-
-/* CONTEÚDO */
 
 main {
+    width: 100%;
     max-width: 1200px;
-    margin: auto;
-    padding: 30px 7% 70px;
-}
-
-.section-title {
-    font-size: 21px;
-    margin-bottom: 22px;
-
-    border-left: 4px solid #888888;
-    padding-left: 12px;
-}
-
-/* MANGÁ EM DESTAQUE */
-
-.feature {
-    background: linear-gradient(110deg, #202020, #111111);
-    border: 1px solid #333333;
-    border-radius: 15px;
-
-    padding: 25px;
-
-    display: flex;
-    gap: 30px;
-    align-items: center;
-
-    margin-bottom: 45px;
-
-    animation: entrada 1s ease-out;
-}
-
-.cover-area {
-    flex-shrink: 0;
-}
-
-.cover {
-    width: 230px;
-    height: 315px;
-
-    object-fit: cover;
-
-    border-radius: 9px;
-    background: #252525;
-    border: 1px solid #444444;
-
-    display: block;
-}
-
-.info {
+    margin: 0 auto;
+    padding: 35px 20px;
     flex: 1;
 }
 
-.tag {
-    display: inline-block;
-
-    background: #303030;
-    color: #dddddd;
-
-    border: 1px solid #454545;
-
-    padding: 6px 11px;
-    border-radius: 5px;
-
-    font-size: 11px;
-    margin-bottom: 15px;
+.titulo-secao {
+    font-size: 28px;
+    margin-bottom: 20px;
+    border-left: 4px solid #a855f7;
+    padding-left: 12px;
 }
 
-.info h2 {
-    font-size: 27px;
-    line-height: 1.35;
-    margin-bottom: 15px;
+.busca {
+    width: 100%;
+    margin-bottom: 30px;
 }
 
-.info p {
-    color: #aaaaaa;
-    line-height: 1.7;
-    font-size: 14px;
+.busca input {
+    width: 100%;
+    padding: 15px;
+    background: #171717;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+.busca input:focus {
+    border-color: #a855f7;
+}
+
+.mangas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.manga-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.manga-card:hover {
+    transform: translateY(-4px);
+    border-color: #a855f7;
+}
+
+.capa {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+}
+
+.manga-info {
+    padding: 18px;
+}
+
+.manga-info h2 {
+    font-size: 20px;
+    line-height: 1.4;
     margin-bottom: 12px;
 }
 
-.details {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 18px;
+.manga-info p {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
-.details span {
-    font-size: 13px;
-    color: #bbbbbb;
-}
-
-.details strong {
-    color: white;
-}
-
-/* BOTÕES */
-
-.button {
-    display: inline-block;
-
-    padding: 13px 22px;
-    margin-top: 20px;
-
-    background: #eeeeee;
-    color: #111111;
-
+.botao {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #9333ea;
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 6px;
-
+    border-radius: 8px;
     font-weight: bold;
-    font-size: 13px;
-
     transition: 0.2s;
 }
 
-.button:hover {
-    background: #aaaaaa;
+.botao:hover {
+    background: #7e22ce;
 }
 
-/* CAPÍTULOS */
+.capitulos {
+    margin-top: 40px;
+}
 
-.chapter-list {
-    display: grid;
+.lista-capitulos {
+    display: flex;
+    flex-direction: column;
     gap: 12px;
 }
 
-.chapter {
-    background: #171717;
-    border: 1px solid #303030;
-    border-radius: 9px;
-
-    padding: 19px;
-
+.capitulo {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    transition: 0.2s;
-}
-
-.chapter:hover {
-    background: #222222;
-    border-color: #555555;
-}
-
-.chapter h3 {
-    font-size: 15px;
-}
-
-.chapter p {
-    color: #888888;
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-.chapter a {
-    color: #eeeeee;
+    justify-content: space-between;
+    gap: 12px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 18px;
+    color: #ffffff;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-
-    padding: 10px 16px;
-    border-radius: 6px;
-    background: #303030;
-
     transition: 0.2s;
 }
 
-.chapter a:hover {
-    background: #eeeeee;
-    color: #111111;
+.capitulo:hover {
+    background: #202020;
+    border-color: #a855f7;
 }
 
-/* LEITOR */
-
-.reader-section {
-    margin-top: 55px;
-    padding: 25px;
-
-    background: #141414;
-    border: 1px solid #303030;
-    border-radius: 12px;
-}
-
-.reader-section h2 {
-    margin-bottom: 12px;
-}
-
-.reader-section p {
-    color: #999999;
+.capitulo span {
+    color: #bbbbbb;
     font-size: 14px;
-    line-height: 1.7;
 }
-
-/* RODAPÉ */
 
 footer {
     background: #111111;
     border-top: 1px solid #292929;
-
     text-align: center;
-    padding: 30px 15px;
-
-    color: #777777;
-    font-size: 12px;
+    padding: 25px 15px;
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-top: 30px;
 }
 
-footer strong {
-    color: #eeeeee;
+footer p {
+    margin-bottom: 12px;
 }
 
-/* CELULAR */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
 
-@media (max-width: 700px) {
+.footer-links a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.2s;
+}
 
+.footer-links a:hover {
+    color: #a855f7;
+    text-decoration: underline;
+}
+
+#semResultados {
+    display: none;
+    color: #aaaaaa;
+    padding: 20px 0;
+}
+
+@media (max-width: 600px) {
     header {
-        padding: 0 5%;
+        padding: 15px;
     }
 
-    nav {
-        gap: 13px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .search-area {
-        padding: 25px 5% 5px;
-    }
-
-    main {
-        padding: 25px 5% 50px;
-    }
-
-    .feature {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .cover {
-        width: 100%;
-        max-width: 260px;
-        height: 350px;
-    }
-
-    .info h2 {
-        font-size: 22px;
-    }
-
-    .chapter {
-        gap: 12px;
-    }
-}
-
-@media (max-width: 380px) {
-
-    nav {
-        gap: 8px;
-    }
-
-    nav a {
-        font-size: 11px;
+    .header-container {
+        justify-content: center;
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 26px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .titulo-secao {
+        font-size: 23px;
+    }
+
+    .mangas {
+        grid-template-columns: 1fr;
+    }
+
+    .capa {
+        height: auto;
+        max-height: 450px;
+        object-fit: contain;
+        background: #101010;
+    }
+
+    .footer-links {
+        gap: 12px;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- CABEÇALHO -->
-
 <header>
+    <div class="header-container">
 
-    <a href="index.html" class="logo">
-        MANGA<span>BR</span>
-    </a>
+        <a href="index.html" class="logo">
+            Manga<span>BR</span>
+        </a>
 
-    <nav>
-        <a href="#inicio">Início</a>
-        <a href="#capitulos">Capítulos</a>
-        <a href="#sobre">Sobre</a>
-    </nav>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="manga.html">Biblioteca</a>
+        </nav>
 
+    </div>
 </header>
 
-<!-- PESQUISA -->
+<main>
 
-<div class="search-area">
+    <h1 class="titulo-secao">Biblioteca de Mangás</h1>
 
-    <input
-        type="text"
-        id="search"
-        class="search-box"
-        placeholder="Pesquisar mangás..."
-        oninput="pesquisarManga()"
-    >
+    <div class="busca">
+        <input
+            type="search"
+            id="pesquisa"
+            placeholder="Pesquisar mangá..."
+            aria-label="Pesquisar mangá"
+        >
+    </div>
 
-</div>
+    <div class="mangas">
 
-<!-- CONTEÚDO PRINCIPAL -->
+        <article class="manga-card" data-nome="Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi">
 
-<main id="inicio">
+            <a href="manga.html">
+                <img
+                    src="/public/capa.jpg"
+                    alt="Capa do mangá"
+                    class="capa"
+                >
+            </a>
 
-    <h2 class="section-title">
-        Mangá em destaque
-    </h2>
+            <div class="manga-info">
 
-    <!-- MANGÁ -->
+                <h2>
+                    Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
+                </h2>
 
-    <section class="feature manga-card">
+                <p>4 capítulos disponíveis</p>
 
-        <div class="cover-area">
-
-            <img
-                src="/public/capa.jpg"
-                alt="Capa do mangá"
-                class="cover"
-            >
-
-        </div>
-
-        <div class="info">
-
-            <span class="tag">
-                MANGÁ
-            </span>
-
-            <h2>
-                Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
-            </h2>
-
-            <p>
-                Bem-vindo ao MangaBR. Aqui você encontra seus
-                mangás organizados em um leitor confortável,
-                com páginas em ordem vertical.
-            </p>
-
-            <div class="details">
-
-                <span>
-                    <strong>Formato:</strong> Mangá
-                </span>
-
-                <span>
-                    <strong>Idioma:</strong> Português
-                </span>
-
-                <span>
-                    <strong>Capítulos:</strong> 4
-                </span>
-
-                <span>
-                    <strong>Classificação:</strong> A confirmar
-                </span>
+                <a href="manga.html" class="botao">
+                    Ver capítulos
+                </a>
 
             </div>
 
-            <a href="#capitulos" class="button">
-                VER CAPÍTULOS
+        </article>
+
+    </div>
+
+    <p id="semResultados">
+        Nenhum mangá encontrado.
+    </p>
+
+    <section class="capitulos">
+
+        <h2 class="titulo-secao">
+            Últimos capítulos
+        </h2>
+
+        <div class="lista-capitulos">
+
+            <a href="capitulo-4.html" class="capitulo">
+                <strong>Capítulo 4</strong>
+                <span>23 páginas →</span>
+            </a>
+
+            <a href="capitulo-3.html" class="capitulo">
+                <strong>Capítulo 3</strong>
+                <span>24 páginas →</span>
+            </a>
+
+            <a href="capitulo-2.html" class="capitulo">
+                <strong>Capítulo 2</strong>
+                <span>32 páginas →</span>
+            </a>
+
+            <a href="capitulo-1.html" class="capitulo">
+                <strong>Capítulo 1</strong>
+                <span>38 páginas →</span>
             </a>
 
         </div>
 
     </section>
 
-    <!-- LISTA DE CAPÍTULOS -->
-
-    <section id="capitulos">
-
-        <h2 class="section-title">
-            Capítulos disponíveis
-        </h2>
-
-        <div class="chapter-list">
-
-            <!-- CAPÍTULO 4 -->
-
-            <div class="chapter">
-                <div>
-                    <h3>Capítulo 4</h3>
-                    <p>23 páginas • NOVO</p>
-                </div>
-
-                <a href="capitulo-4.html">LER →</a>
-            </div>
-
-            <!-- CAPÍTULO 3 -->
-
-            <div class="chapter">
-                <div>
-                    <h3>Capítulo 3</h3>
-                    <p>24 páginas</p>
-                </div>
-
-                <a href="capitulo-3.html">LER →</a>
-            </div>
-
-            <!-- CAPÍTULO 2 -->
-
-            <div class="chapter">
-                <div>
-                    <h3>Capítulo 2</h3>
-                    <p>32 páginas</p>
-                </div>
-
-                <a href="capitulo-2.html">LER →</a>
-            </div>
-
-            <!-- CAPÍTULO 1 -->
-
-            <div class="chapter">
-                <div>
-                    <h3>Capítulo 1</h3>
-                    <p>38 páginas</p>
-                </div>
-
-                <a href="capitulo-1.html">LER →</a>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ÁREA DO LEITOR -->
-
-    <section class="reader-section" id="leitor">
-
-        <h2>
-            Leitor MangaBR
-        </h2>
-
-        <p>
-            Escolha um capítulo para começar a leitura
-            vertical, de cima para baixo, com todas as
-            páginas na ordem correta.
-        </p>
-
-    </section>
-
 </main>
 
-<!-- RODAPÉ -->
+<footer>
 
-<footer id="sobre">
+    <p>© 2026 MangaBR — Biblioteca de Mangás</p>
 
-    <strong>
-        MangaBR
-    </strong>
+    <div class="footer-links">
 
-    <p>
-        Seu espaço pessoal para leitura de mangás.
-    </p>
+        <a href="privacidade.html">
+            Política de Privacidade
+        </a>
 
-    <p style="margin-top:10px;">
-        © 2026 MangaBR
-    </p>
+        <a href="termos.html">
+            Termos de Uso
+        </a>
+
+        <a href="licenca.html">
+            Licença
+        </a>
+
+    </div>
 
 </footer>
 
-<!-- PESQUISA -->
-
 <script>
+const pesquisa = document.getElementById("pesquisa");
+const mangas = document.querySelectorAll(".manga-card");
+const semResultados = document.getElementById("semResultados");
 
-function pesquisarManga() {
+pesquisa.addEventListener("input", function () {
 
-    const pesquisa = document
-        .getElementById("search")
-        .value
-        .toLowerCase()
-        .trim();
+    const termo = pesquisa.value.toLowerCase().trim();
 
-    const mangas = document.querySelectorAll(".manga-card");
+    let encontrados = 0;
 
-    mangas.forEach(manga => {
+    mangas.forEach(function (manga) {
 
-        const texto = manga.innerText.toLowerCase();
+        const nome = manga.dataset.nome.toLowerCase();
 
-        manga.style.display =
-            texto.includes(pesquisa) ? "flex" : "none";
+        if (nome.includes(termo)) {
+
+            manga.style.display = "block";
+            encontrados++;
+
+        } else {
+
+            manga.style.display = "none";
+
+        }
 
     });
 
-}
+    semResultados.style.display =
+        encontrados === 0 ? "block" : "none";
 
+});
 </script>
 
 </body>
