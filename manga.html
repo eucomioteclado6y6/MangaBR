@@ -24,6 +24,8 @@ body {
     color: white;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
@@ -54,9 +56,11 @@ nav a:hover {
 }
 
 .container {
+    width: 100%;
     max-width: 1100px;
-    margin: auto;
+    margin: 0 auto;
     padding: 30px 20px;
+    flex: 1;
 }
 
 .titulo {
@@ -147,13 +151,42 @@ nav a:hover {
     gap: 15px;
 }
 
+/* RODAPÉ */
+
 footer {
+    background: #151515;
     text-align: center;
-    padding: 25px;
-    color: #888888;
+    padding: 25px 15px;
+    color: #aaaaaa;
     border-top: 1px solid #292929;
     margin-top: 40px;
+    font-size: 14px;
 }
+
+footer p {
+    margin-bottom: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.footer-links a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #e50914;
+    text-decoration: underline;
+}
+
+/* CELULAR */
 
 @media (max-width: 600px) {
 
@@ -176,6 +209,10 @@ footer {
 
     .capitulo-nome {
         font-size: 16px;
+    }
+
+    .footer-links {
+        gap: 12px;
     }
 
 }
@@ -276,7 +313,25 @@ footer {
 </main>
 
 <footer>
-    © 2026 MangaBR — Todos os direitos reservados.
+
+    <p>© 2026 MangaBR — Todos os direitos reservados.</p>
+
+    <div class="footer-links">
+
+        <a href="privacidade.html">
+            Política de Privacidade
+        </a>
+
+        <a href="termos.html">
+            Termos de Uso
+        </a>
+
+        <a href="licenca.html">
+            Licença
+        </a>
+
+    </div>
+
 </footer>
 
 </body>
