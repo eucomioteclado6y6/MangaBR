@@ -108,9 +108,11 @@ main {
     border-color: #a855f7;
 }
 
+/* BIBLIOTECA */
+
 .mangas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 300px));
     gap: 22px;
 }
 
@@ -127,12 +129,18 @@ main {
     border-color: #a855f7;
 }
 
+.capa-link {
+    display: block;
+    width: 100%;
+}
+
+/* CAPA PREENCHENDO TODA A CAIXA */
+
 .capa {
     width: 100%;
-    height: 330px;
-    object-fit: contain;
+    height: 420px;
+    object-fit: fill;
     display: block;
-    background: #101010;
 }
 
 .manga-info {
@@ -167,6 +175,8 @@ main {
     background: #7e22ce;
 }
 
+/* ÚLTIMOS CAPÍTULOS */
+
 .capitulos {
     margin-top: 40px;
 }
@@ -200,6 +210,8 @@ main {
     color: #bbbbbb;
     font-size: 14px;
 }
+
+/* RODAPÉ */
 
 footer {
     background: #111111;
@@ -240,7 +252,10 @@ footer p {
     padding: 20px 0;
 }
 
+/* CELULAR */
+
 @media (max-width: 600px) {
+
     header {
         padding: 15px;
     }
@@ -266,15 +281,16 @@ footer p {
     }
 
     .capa {
+        width: 100%;
         height: auto;
-        max-height: 450px;
-        object-fit: contain;
-        background: #101010;
+        aspect-ratio: 5 / 7;
+        object-fit: fill;
     }
 
     .footer-links {
         gap: 12px;
     }
+
 }
 </style>
 </head>
@@ -311,9 +327,12 @@ footer p {
 
     <div class="mangas">
 
-        <article class="manga-card" data-nome="Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi">
+        <article
+            class="manga-card"
+            data-nome="Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi"
+        >
 
-            <a href="manga.html">
+            <a href="manga.html" class="capa-link">
                 <img
                     src="/public/capa.jpg"
                     alt="Capa do mangá"
@@ -327,7 +346,7 @@ footer p {
                     Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
                 </h2>
 
-                <p>4 capítulos disponíveis</p>
+                <p>5 capítulos disponíveis</p>
 
                 <a href="manga.html" class="botao">
                     Ver capítulos
@@ -350,6 +369,11 @@ footer p {
         </h2>
 
         <div class="lista-capitulos">
+
+            <a href="capitulo-5.html" class="capitulo">
+                <strong>Capítulo 5</strong>
+                <span>28 páginas →</span>
+            </a>
 
             <a href="capitulo-4.html" class="capitulo">
                 <strong>Capítulo 4</strong>
