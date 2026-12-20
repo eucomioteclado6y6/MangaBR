@@ -5,9 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MangaBR — Biblioteca</title>
+<title>MangaBR — Biblioteca de Mangás</title>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -22,6 +23,7 @@ body {
     background: #090909;
     color: #eeeeee;
     font-family: Arial, Helvetica, sans-serif;
+    animation: aparecer 0.7s ease-out;
 }
 
 /* ANIMAÇÕES */
@@ -38,8 +40,14 @@ body {
     }
 }
 
-body {
-    animation: entrada 0.6s ease-out;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* CABEÇALHO */
@@ -57,62 +65,53 @@ header {
 
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 10;
+
+    animation: entrada 0.6s ease-out;
 }
 
 .logo {
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 1px;
+
     color: white;
     text-decoration: none;
-    transition: 0.2s;
-}
 
-.logo span {
-    color: #888888;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .logo:hover {
     opacity: 0.7;
 }
 
-.voltar {
-    color: #aaaaaa;
+.logo span {
+    color: #888888;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #bbbbbb;
     text-decoration: none;
     font-size: 14px;
     transition: 0.2s;
 }
 
-.voltar:hover {
+nav a:hover {
     color: white;
-}
-
-/* CONTEÚDO */
-
-main {
-    max-width: 1200px;
-    min-height: 75vh;
-    margin: auto;
-    padding: 45px 7% 70px;
-    animation: entrada 0.8s ease-out;
-}
-
-h1 {
-    font-size: 29px;
-    margin-bottom: 12px;
-}
-
-.subtitulo {
-    color: #888888;
-    margin-bottom: 35px;
-    font-size: 14px;
 }
 
 /* PESQUISA */
 
 .search-area {
-    margin-bottom: 30px;
+    padding: 35px 7% 10px;
+    max-width: 1200px;
+    margin: auto;
 }
 
 .search-box {
@@ -132,112 +131,221 @@ h1 {
     border-color: #888888;
 }
 
-/* MANGÁ */
+/* CONTEÚDO */
 
-.manga {
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 7% 70px;
+
+    animation: entrada 0.9s ease-out;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 22px;
+
+    border-left: 4px solid #888888;
+    padding-left: 12px;
+}
+
+/* MANGÁ EM DESTAQUE */
+
+.feature {
+    background: linear-gradient(
+        110deg,
+        #202020,
+        #111111
+    );
+
+    border: 1px solid #333333;
+    border-radius: 15px;
+
+    padding: 25px;
+
     display: flex;
+    gap: 30px;
     align-items: center;
-    gap: 22px;
 
-    background: #171717;
-    border: 1px solid #303030;
-    border-radius: 12px;
+    margin-bottom: 45px;
 
-    padding: 18px;
-    margin-bottom: 15px;
-
-    transition: 0.2s;
+    animation: entrada 1s ease-out;
 }
 
-.manga:hover {
-    background: #222222;
-    border-color: #555555;
+.cover-area {
+    flex-shrink: 0;
 }
 
-/* CAPA */
+.cover {
+    width: 230px;
+    height: 315px;
 
-.manga img {
-    width: 115px;
-    height: 160px;
     object-fit: cover;
 
-    border-radius: 7px;
-    border: 1px solid #444444;
+    border-radius: 9px;
     background: #252525;
+    border: 1px solid #444444;
+
+    display: block;
 }
 
-/* INFORMAÇÕES */
-
-.informacoes {
+.info {
     flex: 1;
 }
 
-.informacoes h2 {
-    font-size: 18px;
-    line-height: 1.4;
+.tag {
+    display: inline-block;
+
+    background: #303030;
+    color: #dddddd;
+
+    border: 1px solid #454545;
+
+    padding: 6px 11px;
+    border-radius: 5px;
+
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.info h2 {
+    font-size: 27px;
+    line-height: 1.35;
+    margin-bottom: 15px;
+}
+
+.info p {
+    color: #aaaaaa;
+    line-height: 1.7;
+    font-size: 14px;
     margin-bottom: 12px;
 }
 
-.informacoes p {
-    color: #999999;
+.details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.details span {
     font-size: 13px;
-    margin-top: 8px;
+    color: #bbbbbb;
 }
 
-.estado {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 6px 10px;
-
-    background: #292929;
-    border: 1px solid #555555;
-    border-radius: 5px;
-
-    color: #dddddd;
-    font-size: 11px;
+.details strong {
+    color: white;
 }
 
-/* BOTÃO */
+/* BOTÕES */
 
-.ler {
+.button {
     display: inline-block;
+
+    padding: 13px 22px;
+    margin-top: 20px;
 
     background: #eeeeee;
     color: #111111;
 
-    padding: 13px 18px;
-    border-radius: 7px;
-
     text-decoration: none;
-    font-size: 13px;
+    border-radius: 6px;
+
     font-weight: bold;
-    white-space: nowrap;
+    font-size: 13px;
 
     transition: 0.2s;
 }
 
-.ler:hover {
+.button:hover {
     background: #aaaaaa;
-    transform: translateY(-2px);
 }
 
-/* NENHUM RESULTADO */
+/* CAPÍTULOS */
 
-#sem-resultados {
-    display: none;
+.chapter-list {
+    display: grid;
+    gap: 12px;
+}
+
+.chapter {
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 9px;
+
+    padding: 19px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.2s;
+}
+
+.chapter:hover {
+    background: #222222;
+    border-color: #555555;
+}
+
+.chapter h3 {
+    font-size: 15px;
+}
+
+.chapter p {
+    color: #888888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.chapter a {
+    color: #eeeeee;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #303030;
+
+    transition: 0.2s;
+}
+
+.chapter a:hover {
+    background: #eeeeee;
+    color: #111111;
+}
+
+/* LEITOR */
+
+.reader-section {
+    margin-top: 55px;
+    padding: 25px;
+
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.reader-section h2 {
+    margin-bottom: 12px;
+}
+
+.reader-section p {
     color: #999999;
-    padding: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 /* RODAPÉ */
 
 footer {
     background: #111111;
+    border-top: 1px solid #292929;
+
     text-align: center;
     padding: 30px 15px;
 
     color: #777777;
-    border-top: 1px solid #292929;
     font-size: 12px;
 }
 
@@ -253,48 +361,58 @@ footer strong {
         padding: 0 5%;
     }
 
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .search-area {
+        padding: 25px 5% 5px;
+    }
+
     main {
-        padding: 30px 5% 50px;
+        padding: 25px 5% 50px;
     }
 
-    h1 {
-        font-size: 24px;
-    }
-
-    .manga {
-        flex-wrap: wrap;
+    .feature {
+        flex-direction: column;
         align-items: flex-start;
-        gap: 15px;
     }
 
-    .manga img {
-        width: 90px;
-        height: 130px;
-    }
-
-    .informacoes {
-        min-width: 140px;
-    }
-
-    .informacoes h2 {
-        font-size: 15px;
-    }
-
-    .ler {
+    .cover {
         width: 100%;
-        text-align: center;
+        max-width: 260px;
+        height: 350px;
+    }
+
+    .info h2 {
+        font-size: 22px;
+    }
+
+    .chapter {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 11px;
     }
 
     .logo {
-        font-size: 23px;
-    }
-
-    .voltar {
-        font-size: 12px;
+        font-size: 22px;
     }
 }
-</style>
 
+</style>
 </head>
 
 <body>
@@ -307,90 +425,189 @@ footer strong {
         MANGA<span>BR</span>
     </a>
 
-    <a href="index.html" class="voltar">
-        ← Voltar ao início
-    </a>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#capitulos">Capítulos</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
 
 </header>
 
+<!-- PESQUISA -->
+
+<div class="search-area">
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Pesquisar mangás..."
+        oninput="pesquisarManga()"
+    >
+
+</div>
+
 <!-- CONTEÚDO PRINCIPAL -->
 
-<main>
+<main id="inicio">
 
-    <h1>Biblioteca de mangás</h1>
+    <h2 class="section-title">
+        Mangá em destaque
+    </h2>
 
-    <p class="subtitulo">
-        Todos os mangás publicados no MangaBR.
-    </p>
+    <!-- MANGÁ -->
 
-    <!-- PESQUISA -->
+    <section class="feature manga-card">
 
-    <div class="search-area">
+        <div class="cover-area">
 
-        <input
-            type="text"
-            id="search"
-            class="search-box"
-            placeholder="Pesquisar mangás..."
-            oninput="pesquisarManga()"
-        >
+            <img
+                src="/public/capa.jpg"
+                alt="Capa do mangá"
+                class="cover"
+            >
 
-    </div>
+        </div>
 
-    <!-- PRIMEIRO MANGÁ -->
+        <div class="info">
 
-    <div class="manga">
-
-        <img
-            src="/public/capa.jpg"
-            alt="Capa do mangá"
-        >
-
-        <div class="informacoes">
+            <span class="tag">
+                MANGÁ
+            </span>
 
             <h2>
                 Isekai kara Kaette Kita Yuusha de Aru Ore ga Kabukichou de Ou ni Naru Hanashi
             </h2>
 
             <p>
-                Adicionado no dia: 16/12/2026
+                Bem-vindo ao MangaBR. Aqui você encontra seus
+                mangás organizados em um leitor confortável,
+                com páginas em ordem vertical.
             </p>
 
-            <p>
-                Capítulos disponíveis: 2
-            </p>
+            <div class="details">
 
-            <span class="estado">
-                Em andamento
-            </span>
+                <span>
+                    <strong>Formato:</strong> Mangá
+                </span>
+
+                <span>
+                    <strong>Idioma:</strong> Português
+                </span>
+
+                <span>
+                    <strong>Capítulos:</strong> 2
+                </span>
+
+                <span>
+                    <strong>Classificação:</strong> A confirmar
+                </span>
+
+            </div>
+
+            <a href="#capitulos" class="button">
+                VER CAPÍTULOS
+            </a>
 
         </div>
 
-        <a href="index.html#capitulos" class="ler">
-            VER MANGÁ →
-        </a>
+    </section>
 
-    </div>
+    <!-- LISTA DE CAPÍTULOS -->
 
-    <p id="sem-resultados">
-        Nenhum mangá encontrado.
-    </p>
+    <section id="capitulos">
+
+        <h2 class="section-title">
+            Capítulos disponíveis
+        </h2>
+
+        <div class="chapter-list">
+
+            <!-- CAPÍTULO 2 -->
+
+            <div class="chapter">
+
+                <div>
+
+                    <h3>
+                        Capítulo 2
+                    </h3>
+
+                    <p>
+                        32 páginas
+                    </p>
+
+                </div>
+
+                <a href="capitulo-2.html">
+                    LER →
+                </a>
+
+            </div>
+
+            <!-- CAPÍTULO 1 -->
+
+            <div class="chapter">
+
+                <div>
+
+                    <h3>
+                        Capítulo 1
+                    </h3>
+
+                    <p>
+                        38 páginas
+                    </p>
+
+                </div>
+
+                <a href="capitulo-1.html">
+                    LER →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ÁREA DO LEITOR -->
+
+    <section class="reader-section" id="leitor">
+
+        <h2>
+            Leitor MangaBR
+        </h2>
+
+        <p>
+            Escolha um capítulo para começar a leitura
+            vertical, de cima para baixo, com todas as
+            páginas na ordem correta.
+        </p>
+
+    </section>
 
 </main>
 
 <!-- RODAPÉ -->
 
-<footer>
+<footer id="sobre">
 
-    <strong>MangaBR</strong>
+    <strong>
+        MangaBR
+    </strong>
 
-    <p style="margin-top: 10px;">
-        MangaBR © 2026
+    <p>
+        Seu espaço pessoal para leitura de mangás.
+    </p>
+
+    <p style="margin-top:10px;">
+        © 2026 MangaBR
     </p>
 
 </footer>
 
-<!-- SISTEMA DE PESQUISA -->
+<!-- PESQUISA -->
 
 <script>
 
@@ -402,27 +619,16 @@ function pesquisarManga() {
         .toLowerCase()
         .trim();
 
-    const mangas = document.querySelectorAll(".manga");
-
-    let encontrados = 0;
+    const mangas = document.querySelectorAll(".manga-card");
 
     mangas.forEach(manga => {
 
         const texto = manga.innerText.toLowerCase();
 
-        const corresponde = texto.includes(pesquisa);
-
         manga.style.display =
-            corresponde ? "flex" : "none";
-
-        if (corresponde) {
-            encontrados++;
-        }
+            texto.includes(pesquisa) ? "flex" : "none";
 
     });
-
-    document.getElementById("sem-resultados").style.display =
-        encontrados === 0 ? "block" : "none";
 
 }
 
