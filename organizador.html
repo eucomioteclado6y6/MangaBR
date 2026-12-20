@@ -265,7 +265,7 @@ textarea {
 
 <header>
     <a href="index.html" class="logo">
-        MANGA<span>BR</span>
+        CENTRALMANGA<span>BR</span>
     </a>
 
     <a href="index.html" class="voltar">
@@ -279,7 +279,7 @@ textarea {
 
     <p class="subtitle">
         Escolha o capítulo, coloque as fotos nos quadrados
-        e organize a ordem de leitura.
+        e organize a ordem de leitura. Use o botão de até 3 fotos para preencher páginas seguidas.
     </p>
 
     <div class="abas">
@@ -467,6 +467,13 @@ function render() {
 
         choose.onclick = () => input.click();
 
+        // Selecione até 3 fotos a partir desta página.
+        const batch = document.createElement("button");
+        batch.textContent = "Até 3 fotos daqui";
+        batch.title = "Preencher esta página e as próximas";
+        batch.onclick = () => escolherLote(capituloAtual, index);
+
+
         const up = document.createElement("button");
         up.textContent = "↑";
         up.title = "Mover para cima";
@@ -485,7 +492,7 @@ function render() {
         remove.className = "remove";
         remove.onclick = () => deletePage(index);
 
-        actions.append(choose, up, down, remove);
+        actions.append(choose, batch, up, down, remove);
         info.append(number, filename, input, actions);
         card.append(preview, info);
         grid.appendChild(card);
@@ -497,6 +504,46 @@ function render() {
 
     document.getElementById("result")
         .classList.add("hidden");
+}
+
+// A seleção fica vinculada ao capítulo e à página de origem.
+function escolherLote(capitulo, inicio) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.multiple = true;
+    input.style.display = "none";
+    document.body.appendChild(input);
+
+    input.addEventListener("change", () => {
+        const files = Array.from(input.files || []);
+        input.remove();
+        if (!files.length) return;
+        if (files.length > 3) {
+            alert("Selecione no máximo 3 fotos por vez.");
+            return;
+        }
+        // Ordena naturalmente: 1, 2, 3... 10, 11...
+        files.sort((a, b) => a.name.localeCompare(b.name, "pt-BR", {
+            numeric: true, sensitivity: "base"
+        }));
+        const pages = capitulos[capitulo];
+        const ocupadas = files.some((_, i) => pages[inicio + i]?.file);
+        if (ocupadas && !confirm("Já há fotos nessas páginas. Substituir?")) return;
+        files.forEach((file, i) => {
+            const pos = inicio + i;
+            while (pages.length <= pos) {
+                pages.push({ file: null, previewUrl: null });
+            }
+            const page = pages[pos];
+            if (page.previewUrl) URL.revokeObjectURL(page.previewUrl);
+            page.file = file;
+            page.previewUrl = URL.createObjectURL(file);
+        });
+        if (capituloAtual === capitulo) render();
+    }, { once: true });
+    input.addEventListener("cancel", () => input.remove(), { once: true });
+    input.click();
 }
 
 function movePage(index, direction) {
@@ -530,6 +577,13 @@ function generateCode() {
 
     if (filled.length === 0) {
         alert("Adicione pelo menos uma foto primeiro!");
+        return;
+    }
+
+    const pages = capitulos[capituloAtual];
+    const ultima = pages.findLastIndex(page => page.file);
+    if (pages.slice(0, ultima + 1).some(page => !page.file)) {
+        alert("Preencha os quadrados vazios antes da última foto para manter a ordem.");
         return;
     }
 
