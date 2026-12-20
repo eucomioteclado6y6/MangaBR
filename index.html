@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -23,6 +22,7 @@ body {
     background: #090909;
     color: #eeeeee;
     font-family: Arial, Helvetica, sans-serif;
+    animation: aparecer 0.7s ease-out;
 }
 
 /* ANIMAÇÕES */
@@ -47,10 +47,6 @@ body {
     to {
         opacity: 1;
     }
-}
-
-body {
-    animation: aparecer 0.7s ease-out;
 }
 
 header {
@@ -304,6 +300,17 @@ main {
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
+
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #303030;
+
+    transition: 0.2s;
+}
+
+.chapter a:hover {
+    background: #eeeeee;
+    color: #111111;
 }
 
 /* LEITOR */
@@ -412,7 +419,7 @@ footer strong {
 
 <header>
 
-    <a href="mangas.html" class="logo">
+    <a href="index.html" class="logo">
         MANGA<span>BR</span>
     </a>
 
@@ -423,7 +430,6 @@ footer strong {
     </nav>
 
 </header>
-
 
 <!-- PESQUISA -->
 
@@ -439,7 +445,6 @@ footer strong {
 
 </div>
 
-
 <!-- CONTEÚDO PRINCIPAL -->
 
 <main id="inicio">
@@ -448,8 +453,7 @@ footer strong {
         Mangá em destaque
     </h2>
 
-
-    <!-- PRIMEIRO MANGÁ -->
+    <!-- MANGÁ -->
 
     <section class="feature manga-card">
 
@@ -462,7 +466,6 @@ footer strong {
             >
 
         </div>
-
 
         <div class="info">
 
@@ -491,6 +494,10 @@ footer strong {
                 </span>
 
                 <span>
+                    <strong>Capítulos:</strong> 2
+                </span>
+
+                <span>
                     <strong>Classificação:</strong> A confirmar
                 </span>
 
@@ -504,7 +511,6 @@ footer strong {
 
     </section>
 
-
     <!-- LISTA DE CAPÍTULOS -->
 
     <section id="capitulos">
@@ -514,6 +520,30 @@ footer strong {
         </h2>
 
         <div class="chapter-list">
+
+            <!-- CAPÍTULO 2 -->
+
+            <div class="chapter">
+
+                <div>
+
+                    <h3>
+                        Capítulo 2
+                    </h3>
+
+                    <p>
+                        32 páginas
+                    </p>
+
+                </div>
+
+                <a href="manga.html?capitulo=2">
+                    LER →
+                </a>
+
+            </div>
+
+            <!-- CAPÍTULO 1 -->
 
             <div class="chapter">
 
@@ -529,16 +559,15 @@ footer strong {
 
                 </div>
 
-                <a href="capitulo-1.html">
-    LER →
-</a>
+                <a href="manga.html?capitulo=1">
+                    LER →
+                </a>
 
             </div>
 
         </div>
 
     </section>
-
 
     <!-- ÁREA DO LEITOR -->
 
@@ -549,14 +578,14 @@ footer strong {
         </h2>
 
         <p>
-            O capítulo será exibido aqui em leitura vertical,
-            de cima para baixo, com todas as páginas na ordem correta.
+            Escolha um capítulo para começar a leitura
+            vertical, de cima para baixo, com todas as
+            páginas na ordem correta.
         </p>
 
     </section>
 
 </main>
-
 
 <!-- RODAPÉ -->
 
@@ -576,7 +605,6 @@ footer strong {
 
 </footer>
 
-
 <!-- PESQUISA -->
 
 <script>
@@ -586,7 +614,8 @@ function pesquisarManga() {
     const pesquisa = document
         .getElementById("search")
         .value
-        .toLowerCase();
+        .toLowerCase()
+        .trim();
 
     const mangas = document.querySelectorAll(".manga-card");
 
